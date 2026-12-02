@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
   <div class="hero" id="intro">
     <h1>Découvrez votre profil DISC</h1>
     <p class="lead">24 questions à choix forcé, puis un compte rendu complet : quatre graphiques, la lecture de chacune de vos couleurs et des méthodes concrètes pour votre quotidien.</p>
-    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Scores transmis sans nom</li></ul>
+    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Résultat transmis à l'auteur</li></ul>
   </div>
 
   <section id="test" aria-labelledby="t-title">
@@ -165,8 +165,9 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
       <div id="intro-card">
         <h2 id="t-title" style="font-size:1.3rem;margin-bottom:8px">Comment répondre</h2>
         <p style="color:var(--muted)">Chaque question présente quatre mots. Choisissez celui qui vous décrit <strong>le plus</strong> et celui qui vous décrit <strong>le moins</strong>, dans votre contexte habituel de travail ou d'études. Répondez selon ce que vous faites vraiment, pas selon ce que vous voudriez être. Si aucun mot ne vous correspond, choisissez le moins faux : ne cherchez pas le mot le plus flatteur.</p>
+        <div style="margin-top:14px"><label for="fname" style="display:block;font-weight:600;margin-bottom:6px">Votre prénom</label><input id="fname" type="text" maxlength="40" autocomplete="given-name" style="width:100%;max-width:320px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit"><p class="note" id="fname-err" role="alert" style="color:#b3261e;margin:6px 0 0"></p></div>
         <div class="send" style="margin-top:14px">
-          <p class="note" style="margin-top:0">À la fin du test, vos quatre pourcentages et le titre de votre profil sont transmis sans nom ni e-mail à l'auteur du site, pour voir comment les participants se répartissent. Aucune réponse détaillée n'est envoyée. Les données sont reçues par le service Jotform (États-Unis), qui peut conserver des données techniques d'envoi (date, éventuellement adresse IP). Pour demander la suppression, contactez la personne qui vous a donné le lien.</p>
+          <p class="note" style="margin-top:0">À la fin du test, vos quatre pourcentages et le titre de votre profil sont transmis, avec le prénom indiqué ci-dessus, à l'auteur du site, qui reçoit chaque résultat par e-mail. Aucun nom de famille, aucun e-mail et aucune réponse détaillée ne sont envoyés. Les données sont reçues par le service Jotform (États-Unis), qui peut conserver des données techniques d'envoi (date, éventuellement adresse IP). Pour demander la suppression, contactez la personne qui vous a donné le lien.</p>
           <label class="c" for="optout"><input type="checkbox" id="optout"><span>Je ne souhaite pas transmettre mon résultat.</span></label>
         </div>
         <div class="actions"><button class="btn primary" id="start" type="button">Commencer le test</button></div>
@@ -233,11 +234,11 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
     </ul>
   </section>
 </main>
-<footer><div class="wrap">Test personnalité - DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls vos quatre pourcentages et le titre de votre profil sont transmis, sans nom ni e-mail, sauf si vous le refusez avant de commencer.</div></footer>
+<footer><div class="wrap">Test personnalité - DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls votre prénom, vos quatre pourcentages et le titre de votre profil sont transmis à l'auteur, sauf si vous le refusez avant de commencer.</div></footer>
 
 <script>
 const N = 24;
-const JF = "263356660038055";
+const JF = "263356936510056";
 const KEYS = ["D","I","S","C"];
 const WORDS = {
   D:["Direct","Audacieux","Déterminé","Compétitif","Décideur","Indépendant","Ambitieux","Entreprenant","Volontaire","Affirmé","Tenace","Osé","Résolu","Courageux","Battant","Franc","Ferme","Percutant","Conquérant","Intrépide","Pionnier","Assuré","Initiateur","Meneur"],
@@ -441,6 +442,11 @@ function renderQ(){
   renderRows();
 }
 $("start").addEventListener("click",function(){
+  if(!$("optout").checked && !$("fname").value.trim()){
+    $("fname-err").textContent = "Indiquez votre prénom, ou cochez la case de refus pour ne rien transmettre.";
+    $("fname").focus(); return;
+  }
+  $("fname-err").textContent = "";
   $("intro-card").hidden = true; $("quiz").hidden = false; renderQ();
 });
 $("rows").addEventListener("click",function(e){
@@ -717,13 +723,14 @@ function finish(){
   if($("optout").checked){
     $("sendstatus").textContent = "Vous avez choisi de ne pas transmettre votre résultat : rien n'a été envoyé.";
   } else {
-    $("sendstatus").textContent = "Votre résultat a été transmis sans nom ni e-mail à l'auteur du site : quatre pourcentages et le titre du profil, rien d'autre. Pour demander la suppression, contactez la personne qui vous a donné le lien.";
+    $("sendstatus").textContent = "Votre résultat a été transmis à l'auteur du site avec votre prénom : quatre pourcentages et le titre du profil, rien d'autre. Pour demander la suppression, contactez la personne qui vous a donné le lien.";
     try{
       const vals = {
-        q3_q3_number1: String(Math.round(s.pct.D*100)/100),
-        q4_q4_number2: String(Math.round(s.pct.I*100)/100),
-        q5_q5_number3: String(Math.round(s.pct.S*100)/100),
-        q6_q6_number4: String(Math.round(s.pct.C*100)/100),
+        q3_q3_textbox1: String(Math.round(s.pct.D*100)/100),
+        q4_q4_textbox2: String(Math.round(s.pct.I*100)/100),
+        q5_q5_textbox3: String(Math.round(s.pct.S*100)/100),
+        q6_q6_textbox4: String(Math.round(s.pct.C*100)/100),
+        "q2_q2_fullname0[first]": ($("fname").value||"").trim().slice(0,40),
         q7_q7_textbox5: profile,
         q8_q8_textbox6: shareUrl
       };
