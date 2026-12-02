@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
   <div class="hero" id="intro">
     <h1>Découvrez votre profil DISC</h1>
     <p class="lead">24 questions à choix forcé, puis un compte rendu complet : quatre graphiques, la lecture de chacune de vos couleurs et des méthodes concrètes pour votre quotidien.</p>
-    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Envoi facultatif</li></ul>
+    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Scores transmis anonymement</li></ul>
   </div>
 
   <section id="test" aria-labelledby="t-title">
@@ -164,6 +164,10 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
       <div id="intro-card">
         <h2 id="t-title" style="font-size:1.3rem;margin-bottom:8px">Comment répondre</h2>
         <p style="color:var(--muted)">Chaque question présente quatre mots. Choisissez celui qui vous décrit <strong>le plus</strong> et celui qui vous décrit <strong>le moins</strong>, dans votre contexte habituel de travail ou d'études. Répondez selon ce que vous faites vraiment, pas selon ce que vous voudriez être.</p>
+        <div class="send" style="margin-top:14px">
+          <p class="note" style="margin-top:0">À la fin du test, vos quatre pourcentages et le titre de votre profil sont transmis de façon anonyme à l'auteur du site, pour voir comment les participants se répartissent. Aucun nom, aucun email, aucune réponse détaillée n'est envoyé. Les données sont reçues par le service Jotform.</p>
+          <label class="c" for="optout"><input type="checkbox" id="optout"><span>Je ne souhaite pas transmettre mon résultat.</span></label>
+        </div>
         <div class="actions"><button class="btn primary" id="start" type="button">Commencer le test</button></div>
       </div>
       <div id="quiz" hidden>
@@ -225,7 +229,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
     </ul>
   </section>
 </main>
-<footer><div class="wrap">Profil DISC · outil pédagogique. Le calcul se fait dans votre navigateur et rien n'est envoyé sans votre accord.</div></footer>
+<footer><div class="wrap">Profil DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls vos quatre pourcentages et le titre de votre profil sont transmis, de façon anonyme, sauf si vous le refusez avant de commencer.</div></footer>
 
 <script>
 const N = 24;
@@ -546,15 +550,9 @@ function finish(){
       '<div class="legend">'+legend+'</div>'+tieNote+
       '<div class="actions"><button class="btn primary" id="share" type="button">Partager mon résultat</button><button class="btn" id="copylink" type="button">Copier le lien</button></div>'+
       '<div class="note" id="shared-note" role="status"></div>'+
-      '<nav class="toc" aria-label="Sommaire du compte rendu"><a href="#g-send">Envoyer</a><a href="#g-graph">Graphiques</a><a href="#g-detail">Détail chiffré</a><a href="#g-couleurs">Vos couleurs</a>'+(balanced?'':'<a href="#g-adapt">Adapter son style</a>')+'<a href="#g-plan">Plan sur 4 semaines</a></nav>'+
+      '<nav class="toc" aria-label="Sommaire du compte rendu"><a href="#g-send">Vos données</a><a href="#g-graph">Graphiques</a><a href="#g-detail">Détail chiffré</a><a href="#g-couleurs">Vos couleurs</a>'+(balanced?'':'<a href="#g-adapt">Adapter son style</a>')+'<a href="#g-plan">Plan sur 4 semaines</a></nav>'+
     '</div></section>'+
-    '<section id="g-send" class="send"><div class="card"><h2 class="sec">Envoyer mon résultat (facultatif)</h2>'+
-      '<p class="note" style="margin-top:0">Si vous le souhaitez, vous pouvez transmettre votre résultat à l\'auteur de ce site, qui s\'en sert pour voir comment les participants se répartissent. Sont envoyés : vos quatre pourcentages, le titre de votre profil, le lien de votre résultat et, seulement si vous le saisissez, votre prénom. Aucun email, aucune réponse détaillée. Les données sont reçues par le service de formulaires Jotform. Pour demander leur suppression, contactez la personne qui vous a donné le lien.</p>'+
-      '<div class="f"><label for="sendname"><span>Prénom (facultatif)</span></label><input type="text" id="sendname" maxlength="40" autocomplete="given-name"></div>'+
-      '<label class="c" style="margin-top:12px" for="sendok"><input type="checkbox" id="sendok"><span>J\'accepte d\'envoyer mon résultat à l\'auteur du site.</span></label>'+
-      '<div class="actions"><button class="btn primary" id="sendbtn" type="button">Envoyer mon résultat</button></div>'+
-      '<div class="err" id="senderr" role="status"></div>'+
-    '</div></section>'+
+    '<section id="g-send" class="send"><div class="card"><h2 class="sec">Vos données</h2><p class="note" style="margin-top:0" id="sendstatus" role="status"></p></div></section>'+
     '<section id="g-graph"><h2 class="sec">Vos graphiques</h2>'+
       '<div class="charts two-c">'+
         '<div class="card chart"><h3>Toile d\'araignée</h3><p class="note" style="margin:0 0 6px">Profil global. Trait pointillé : 25 %, la moyenne. Cadre extérieur : 50 %, le maximum possible.</p>'+radarSVG(s)+'</div>'+
@@ -590,27 +588,23 @@ function finish(){
     try{ navigator.clipboard.writeText(t).then(function(){say(ok);},function(){say("Copie refusée par le navigateur. Sélectionnez l'adresse et copiez-la à la main : "+shareUrl);}); }
     catch(e){ say("Copie refusée par le navigateur. Sélectionnez l'adresse et copiez-la à la main : "+shareUrl); }
   };
-  $("sendbtn").addEventListener("click",function(){
-    const err = $("senderr");
-    if(!$("sendok").checked){ err.style.color=""; err.textContent="Cochez la case pour accepter l'envoi."; return; }
-    const btn = $("sendbtn");
-    btn.disabled = true; err.textContent = "Envoi en cours…";
-    const profile = balanced ? "Profil équilibré" : INFO[first].name+" puis "+INFO[second].name.toLowerCase();
-    const vals = {
-      q2_q2_textbox0: ($("sendname").value||"").trim().slice(0,40),
-      q3_q3_number1: String(Math.round(s.pct.D*100)/100),
-      q4_q4_number2: String(Math.round(s.pct.I*100)/100),
-      q5_q5_number3: String(Math.round(s.pct.S*100)/100),
-      q6_q6_number4: String(Math.round(s.pct.C*100)/100),
-      q7_q7_textbox5: profile,
-      q8_q8_textbox6: shareUrl
-    };
+  const profile = balanced ? "Profil équilibré" : INFO[first].name+" puis "+INFO[second].name.toLowerCase();
+  if($("optout").checked){
+    $("sendstatus").textContent = "Vous avez choisi de ne pas transmettre votre résultat : rien n'a été envoyé.";
+  } else {
+    $("sendstatus").textContent = "Votre résultat a été transmis de façon anonyme à l'auteur du site : quatre pourcentages et le titre du profil, rien d'autre. Pour demander la suppression, contactez la personne qui vous a donné le lien.";
     try{
+      const vals = {
+        q3_q3_number1: String(Math.round(s.pct.D*100)/100),
+        q4_q4_number2: String(Math.round(s.pct.I*100)/100),
+        q5_q5_number3: String(Math.round(s.pct.S*100)/100),
+        q6_q6_number4: String(Math.round(s.pct.C*100)/100),
+        q7_q7_textbox5: profile,
+        q8_q8_textbox6: shareUrl
+      };
+      const old = document.getElementById("jf-frame"); if(old) old.remove();
       const fr = document.createElement("iframe");
-      fr.name = "jf-frame"; fr.style.display = "none"; fr.setAttribute("aria-hidden","true");
-      let done = false;
-      const ok = function(){ if(done) return; done = true; err.textContent = "Merci, votre résultat a été envoyé."; };
-      fr.addEventListener("load", ok);
+      fr.name = "jf-frame"; fr.id = "jf-frame"; fr.style.display = "none"; fr.setAttribute("aria-hidden","true");
       document.body.appendChild(fr);
       const f = document.createElement("form");
       f.method = "POST"; f.action = "https://submit.jotform.com/submit/"+JF; f.target = "jf-frame"; f.style.display = "none";
@@ -619,9 +613,9 @@ function finish(){
       Object.keys(vals).forEach(function(n){ add(n, vals[n]); });
       document.body.appendChild(f);
       f.submit();
-      setTimeout(function(){ if(!done){ done = true; err.textContent = "Envoi effectué, sans confirmation du service."; } }, 8000);
-    }catch(e){ btn.disabled = false; err.textContent = "L'envoi a échoué. Réessayez dans un instant."; }
-  });
+      setTimeout(function(){ f.remove(); }, 10000);
+    }catch(e){}
+  }
   $("share").addEventListener("click",function(){
     if(navigator.share){
       try{
