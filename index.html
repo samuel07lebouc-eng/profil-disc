@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profil DISC</title>
+<meta name="description" content="Test DISC de 24 questions : vos 4 couleurs, 3 graphiques et des méthodes pour votre quotidien.">
+<meta property="og:title" content="Profil DISC">
+<meta property="og:description" content="Quelle est votre couleur DISC ? 24 questions, 10 minutes, résultat immédiat.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -533,6 +537,8 @@ function finish(){
       '<p>'+lead+'</p>'+
       '<div class="stack" role="img" aria-label="'+stackLabel+'">'+stack+'</div>'+
       '<div class="legend">'+legend+'</div>'+tieNote+
+      '<div class="actions"><button class="btn primary" id="share" type="button">Partager mon résultat</button><button class="btn" id="copylink" type="button">Copier le lien</button></div>'+
+      '<div class="note" id="shared-note" role="status"></div>'+
       '<nav class="toc" aria-label="Sommaire du compte rendu"><a href="#g-graph">Graphiques</a><a href="#g-detail">Détail chiffré</a><a href="#g-couleurs">Vos couleurs</a>'+(balanced?'':'<a href="#g-adapt">Adapter son style</a>')+'<a href="#g-plan">Plan sur 4 semaines</a></nav>'+
     '</div></section>'+
     '<section id="g-graph"><h2 class="sec">Vos graphiques</h2>'+
@@ -563,6 +569,26 @@ function finish(){
   $("test").hidden = true; $("intro").hidden = true;
   $("diagnostic").hidden = false; $("navdiag").hidden = false;
   window.scrollTo(0,0);
+  const shareUrl = SITE+"#r="+KEYS.map(function(k){return s.net[k];}).join("_");
+  const shareText = "J'ai passé le test DISC : "+(balanced ? "profil équilibré" : INFO[first].name+" ("+fmt(s.shown[first])+" %) puis "+INFO[second].name.toLowerCase()+" ("+fmt(s.shown[second])+" %)")+". Et toi, quelle est ta couleur ?";
+  const say = function(t){ $("shared-note").textContent = t; };
+  const copyText = function(t,ok){
+    try{ navigator.clipboard.writeText(t).then(function(){say(ok);},function(){say("Copie refusée par le navigateur. Sélectionnez l'adresse et copiez-la à la main : "+shareUrl);}); }
+    catch(e){ say("Copie refusée par le navigateur. Sélectionnez l'adresse et copiez-la à la main : "+shareUrl); }
+  };
+  $("share").addEventListener("click",function(){
+    if(navigator.share){
+      try{
+        navigator.share({title:"Profil DISC",text:shareText,url:shareUrl}).catch(function(e){
+          if(e && e.name==="AbortError") return;
+          copyText(shareText+" "+shareUrl,"Message copié, collez-le dans une conversation.");
+        });
+        return;
+      }catch(e){}
+    }
+    copyText(shareText+" "+shareUrl,"Message copié, collez-le dans une conversation.");
+  });
+  $("copylink").addEventListener("click",function(){ copyText(shareUrl,"Lien copié."); });
   $("copy").addEventListener("click",function(){
     try{
       navigator.clipboard.writeText(lastSummary).then(function(){$("copied").textContent="Résumé copié.";},function(){$("copied").textContent="Copie refusée par le navigateur.";});
@@ -578,6 +604,60 @@ function finish(){
   });
 }
 
+
+const SITE = "https://samuel07lebouc-eng.github.io/profil-disc/";
+function parseShared(){
+  const m = /^#r=(-?\d+)_(-?\d+)_(-?\d+)_(-?\d+)$/.exec(location.hash);
+  if(!m) return null;
+  const net = {D:+m[1],I:+m[2],S:+m[3],C:+m[4]};
+  if(KEYS.reduce(function(t,k){return t+net[k];},0)!==0) return null;
+  if(KEYS.some(function(k){return Math.abs(net[k])>N;})) return null;
+  return net;
+}
+function sFromNet(net){
+  const pct={}, zero={D:0,I:0,S:0,C:0};
+  KEYS.forEach(function(k){ pct[k]=(net[k]+N)*100/(4*N); });
+  const rank = KEYS.slice().sort(function(x,y){ return (pct[y]-pct[x]) || (KEYS.indexOf(x)-KEYS.indexOf(y)); });
+  return {net:net,pct:pct,shown:pct,rank:rank,most:zero,least:zero,
+    x:(pct.I+pct.S-pct.D-pct.C)/100, y:(pct.D+pct.I-pct.S-pct.C)/100};
+}
+function showShared(net){
+  const s = sFromNet(net), r = s.rank, first=r[0], second=r[1];
+  const pair = PAIRS[[first,second].sort(function(a,b){return KEYS.indexOf(a)-KEYS.indexOf(b);}).join("")];
+  const balanced = tied(s,0) && tied(s,1) && tied(s,2);
+  const title = balanced ? "Profil équilibré"
+    : tied(s,0) ? INFO[first].name+" et "+INFO[second].name.toLowerCase()+" à égalité : "+pair[0].toLowerCase()
+    : INFO[first].name+" puis "+INFO[second].name.toLowerCase()+" : "+pair[0].toLowerCase();
+  const lead = balanced ? "Aucune couleur ne domine nettement dans ces réponses : profil polyvalent." : pair[1];
+  const stack = KEYS.map(function(k){
+    const dk = k==="I" ? ' class="dk"' : "";
+    return '<div'+dk+' style="width:'+s.pct[k]+'%;background:var(--'+k+')" title="'+INFO[k].name+' '+fmt(s.pct[k])+' %">'+(s.pct[k]>=9?fmt(s.pct[k])+' %':'')+'</div>';
+  }).join("");
+  const legend = KEYS.map(function(k){return '<span><i style="background:var(--'+k+')"></i>'+INFO[k].name+' '+fmt(s.pct[k])+' %</span>';}).join("");
+  $("diagnostic").innerHTML =
+    '<section class="res-head" aria-labelledby="r-title"><div class="card">'+
+      '<div class="eyebrow">RÉSULTAT PARTAGÉ</div><h2 id="r-title">'+title+'</h2><p>'+lead+'</p>'+
+      '<div class="stack" role="img" aria-label="Répartition des couleurs">'+stack+'</div><div class="legend">'+legend+'</div>'+
+      '<div class="actions"><button class="btn primary" id="taketest" type="button">Passer le test à mon tour</button></div>'+
+      '<p class="note">24 questions, environ 10 minutes. Ce résultat vient d\'un lien : il ne contient que les scores, aucune autre donnée.</p>'+
+    '</div></section>'+
+    '<section><div class="charts two-c">'+
+      '<div class="card chart"><h3>Toile d\'araignée</h3>'+radarSVG(s)+'</div>'+
+      '<div class="card chart"><h3>Carte de positionnement</h3>'+mapSVG(s)+'<p class="note" style="margin-top:6px">Ce profil se situe en '+quadName(s)+'.</p></div>'+
+    '</div></section>';
+  $("test").hidden = true; $("intro").hidden = true; $("diagnostic").hidden = false;
+  $("taketest").addEventListener("click",function(){
+    try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    $("diagnostic").hidden = true; $("test").hidden = false; $("intro").hidden = false;
+    $("quiz").hidden = true; $("intro-card").hidden = false;
+    window.scrollTo(0,0);
+  });
+  window.scrollTo(0,0);
+}
+(function(){
+  const net = parseShared(); if(net) showShared(net);
+  window.addEventListener("hashchange",function(){ const n = parseShared(); if(n) showShared(n); });
+})();
 </script>
 </body>
 </html>
