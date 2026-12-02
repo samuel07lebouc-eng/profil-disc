@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil DISC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Mise en page : colonne unique 760px, sections séparées par filets, couleurs DISC réservées aux données */
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#15202B; --muted:#586573; --line:#DCE1E8;
+  --accent:#1E3A5F; --accent-ink:#FFFFFF;
+  --D:#D2453F; --I:#E3A015; --S:#38916A; --C:#3A6DB5;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1720; --surface:#17212C; --ink:#E8EDF2; --muted:#9BA8B5; --line:#2A3846;
+    --accent:#8DB3E8; --accent-ink:#0F1720;
+    --D:#F0706A; --I:#F2B83A; --S:#5CC08D; --C:#6B9DE0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1720; --surface:#17212C; --ink:#E8EDF2; --muted:#9BA8B5; --line:#2A3846;
+  --accent:#8DB3E8; --accent-ink:#0F1720;
+  --D:#F0706A; --I:#F2B83A; --S:#5CC08D; --C:#6B9DE0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:2px;display:block}
+nav{display:flex;gap:16px;font-size:.9rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.hero{padding:40px 0 24px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.6rem);margin-bottom:12px}
+.hero p.lead{color:var(--muted);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+section{padding:24px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.btn{font:inherit;font-weight:500;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.pick:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--C);outline-offset:2px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 18px}
+.progress b{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.qhead{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted)}
+.qtitle{font-size:1.15rem;margin-bottom:4px}
+.qhelp{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+ul.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
+.row .w{font-weight:500}
+.pair{display:flex;gap:6px}
+.pick{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.pick.on.most{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pick.on.least{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.nav-q{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.err{color:var(--D);font-size:.85rem;min-height:1.2em;margin-top:10px}
+.res-head h2{font-size:clamp(1.6rem,5vw,2.1rem);margin:4px 0 8px}
+.eyebrow{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.stack{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0 8px}
+.stack div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#fff;min-width:0}
+.stack div.dk{color:#1b1b1b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.tbl{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:.8rem}
+td.num{font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:78px 1fr 56px;align-items:center;gap:10px;font-size:.9rem}
+.bar .track{height:12px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.cols{display:grid;gap:14px}
+.color-card{border:1px solid var(--line);border-top-width:5px;border-radius:12px;background:var(--surface);padding:0}
+.color-card summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.color-card summary::-webkit-details-marker{display:none}
+.color-card h3{font-size:1.2rem}
+.badge{font-size:.78rem;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.cc-body{padding:0 18px 18px;display:grid;gap:14px}
+.cc-body h4{margin:0 0 4px;font-size:.78rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.cc-body ul{margin:0;padding-left:18px}
+.cc-body li{margin:2px 0}
+.two{display:grid;gap:14px}
+@media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.plan ol{margin:10px 0 0;padding-left:20px}
+.plan li{margin:6px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.method h2,.res h2.sec{font-size:1.4rem;margin-bottom:10px}
+.method p{max-width:68ch;margin-bottom:10px}
+.method h3{font-size:1.05rem;margin:22px 0 6px}
+.src{padding-left:18px;margin:6px 0;font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;color:var(--muted);font-size:.85rem}
+.warn{border-left:4px solid var(--I);padding:10px 14px;background:var(--surface);border-radius:0 8px 8px 0;font-size:.9rem;margin-top:14px}
+
+.charts{display:grid;gap:14px}
+@media (min-width:700px){.charts.two-c{grid-template-columns:1fr 1fr}}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font-body)}
+.chart .t{font-size:12px;fill:var(--muted)}
+.chart .n{font-size:13px;font-weight:500;fill:var(--ink)}
+.chart h3{font-size:1.05rem;margin-bottom:2px}
+.mark{position:absolute;top:0;bottom:0;border-left:2px dashed var(--ink);opacity:.5}
+.bar.wide{grid-template-columns:128px 1fr 58px}
+.bar .track.hatch{background:transparent;border:1px solid var(--line)}
+.read{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:10px;padding:12px 14px}
+.read p+p{margin-top:6px}
+.mb{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mb h5{margin:0 0 4px;font-size:1rem;font-family:var(--font-display);font-weight:700}
+.mb p{font-size:.9rem;color:var(--muted)}
+.mb ol{margin:6px 0 0;padding-left:20px;font-size:.92rem}
+.mgrid{display:grid;gap:10px}
+.tag2{font-size:.78rem;color:var(--muted);letter-spacing:.04em;margin:4px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress b{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dots" aria-hidden="true"><i style="background:var(--D)"></i><i style="background:var(--I)"></i><i style="background:var(--S)"></i><i style="background:var(--C)"></i></span>Profil DISC</div>
+    <nav aria-label="Navigation"><a href="#test">Test</a><a href="#diagnostic" id="navdiag" hidden>Diagnostic</a><a href="#methode">Méthode</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="intro">
+    <h1>Découvrez votre profil DISC</h1>
+    <p class="lead">24 questions à choix forcé, puis un compte rendu complet : quatre graphiques, la lecture de chacune de vos couleurs et des méthodes concrètes pour votre quotidien.</p>
+    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Réponses non envoyées</li></ul>
+  </div>
+
+  <section id="test" aria-labelledby="t-title">
+    <div class="card">
+      <div id="intro-card">
+        <h2 id="t-title" style="font-size:1.3rem;margin-bottom:8px">Comment répondre</h2>
+        <p style="color:var(--muted)">Chaque question présente quatre mots. Choisissez celui qui vous décrit <strong>le plus</strong> et celui qui vous décrit <strong>le moins</strong>, dans votre contexte habituel de travail ou d'études. Répondez selon ce que vous faites vraiment, pas selon ce que vous voudriez être.</p>
+        <div class="actions"><button class="btn primary" id="start" type="button">Commencer le test</button></div>
+      </div>
+      <div id="quiz" hidden>
+        <div class="qhead"><span id="qnum">Question 1 sur 24</span><span>Un « plus » et un « moins » par question</span></div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="pg"><b id="bar"></b></div>
+        <h2 class="qtitle">Quel mot vous décrit le plus, lequel le moins ?</h2>
+        <p class="qhelp">Les quatre mots sont tous positifs. Il n'y a pas de bonne réponse.</p>
+        <ul class="rows" id="rows"></ul>
+        <div class="err" id="err" role="status"></div>
+        <div class="nav-q">
+          <button class="btn" id="prev" type="button">Précédent</button>
+          <button class="btn primary" id="next" type="button" disabled>Suivant</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="diagnostic" class="res" hidden></div>
+
+  <section id="methode" class="method" aria-labelledby="m-title">
+    <h2 id="m-title" style="font-size:1.5rem;margin-bottom:10px">Méthode et limites</h2>
+    <p>Le modèle DISC vient du psychologue William Moulton Marston, qui a décrit quatre types de comportement dans son livre de 1928, <em>Emotions of Normal People</em>. Il les nommait alors dominance, incitation (« inducement »), soumission et conformité ; les noms Dominant, Influent, Stable et Consciencieux sont venus plus tard. D'après l'éditeur d'Everything DiSC, Marston n'a lui-même construit aucun instrument de mesure. Le premier questionnaire d'auto-évaluation tiré de sa théorie est l'Activity Vector Analysis du psychologue du travail Walter Clarke, en 1956 : une simple liste d'adjectifs à cocher. Le format à choix forcé en groupes de quatre mots est apparu environ dix ans plus tard, puis a été repris dans les versions DISC commerciales.</p>
+
+    <h3>Trois façons de mesurer le DISC</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Méthode</th><th>Principe</th><th>Points forts</th><th>Limites</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Choix forcé « le plus / le moins »</strong><br>(format utilisé ici)</td><td>Groupes de 4 mots : on désigne celui qui nous ressemble le plus et celui qui nous ressemble le moins.</td><td>Peut limiter le réflexe de répondre ce qui est bien vu, surtout si les mots d'un groupe sont aussi flatteurs les uns que les autres. Rapide.</td><td>Scores ipsatifs : ils sont liés entre eux (leur somme est fixe), donc le gain d'une couleur est la perte d'une autre. Comparer deux personnes est fragile et les indicateurs de fidélité classiques sont mal adaptés.</td></tr>
+          <tr><td><strong>Échelles d'accord</strong></td><td>Chaque phrase est notée de « pas du tout » à « tout à fait ».</td><td>Chaque dimension a un score indépendant. Se prête aux calculs de fidélité usuels.</td><td>Tendance à tout approuver. Questionnaire généralement plus long.</td></tr>
+          <tr><td><strong>Formats mixtes</strong></td><td>Certains outils combinent choix de mots, échelles et phrases à compléter (par exemple 38 items chez Truity).</td><td>Recoupe plusieurs types de réponses.</td><td>Les calculs de score sont plus complexes et rarement détaillés au public.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Les outils professionnels consultés comptent environ 24 à 28 questions : 24 groupes de quatre mots chez Thomas International, 24 « cadres » chez TTI Success Insights, 24 questions chez Extended DISC, 28 groupes dans la version DiSC Classic. Ce site en compte 24, comme la plupart de ces outils, mais il n'a été ni étalonné ni testé statistiquement. Les couleurs aussi varient d'un éditeur à l'autre : Rouge, Jaune, Vert et Bleu sont courants (Profil 4, Insights) mais ne sont pas universels.</p>
+
+    <h3>Comment ce site calcule votre résultat</h3>
+    <p>Chaque mot est rattaché à une couleur : Rouge (Dominant), Jaune (Influent), Vert (Stable), Bleu (Consciencieux). Un mot choisi « le plus » donne +1 à sa couleur, un mot choisi « le moins » donne −1. Le score net de chaque couleur va donc de −24 à +24. Il est converti en pourcentage avec la formule (net + 24) ÷ 96. Les quatre pourcentages totalisent 100 % et une répartition parfaitement équilibrée donne 25 % partout.</p>
+    <p>Les outils professionnels présentent en général plusieurs vues d'un même résultat. Ce site en propose trois : le profil global (différence entre « plus » et « moins »), la part de « plus » (ce que vous choisissez) et la part de « moins » (ce que vous évitez), chacune sur 100 %. Contrairement à Extended DISC, il ne sépare pas un style naturel d'un style adapté : la comparaison « choisi / évité » est un simple repère de lecture.</p><p>Le graphique en toile d'araignée place chaque couleur sur son axe, avec 25 % comme moyenne et 50 % comme maximum possible. La carte de positionnement reprend les quatre quadrants habituels du DISC : horizontalement tâche (gauche) ou relation (droite), verticalement rythme rapide (haut) ou posé (bas). Votre point est calculé à partir du profil global : horizontal = (Jaune + Vert − Rouge − Bleu) ÷ 100, vertical = (Rouge + Jaune − Vert − Bleu) ÷ 100. Ces formules sont propres à ce site.</p>
+    <p>Un pourcentage de 35 % ou plus est lu comme très présent, de 28 % à moins de 35 % comme présent, de 22 % à moins de 28 % comme modéré, en dessous de 22 % comme discret. Ces seuils sont des repères de lecture fixés pour ce site, pas des normes publiées. En cas d'égalité entre deux couleurs, l'ordre est départagé par le nombre de « plus », puis par l'ordre D, I, S, C, ce qui n'a pas de valeur psychologique.</p>
+
+    <h3>Ce que le DISC ne dit pas</h3>
+    <p>Le DISC décrit des styles de communication et de comportement. Il ne mesure ni l'intelligence, ni les aptitudes, ni les valeurs, ni la santé mentale. Votre résultat dépend aussi du contexte auquel vous pensez en répondant : Extended DISC, par exemple, distingue un style naturel d'un style adapté à la situation.</p>
+    <p>Sa validité scientifique est débattue. Les synthèses disponibles notent qu'il n'a pas démontré sa capacité à prédire la performance au travail, et que la structure à quatre dimensions indépendantes n'est pas clairement confirmée par les études indépendantes. Une grande partie des données de fidélité et de validité vient des éditeurs eux-mêmes, et la qualité de la documentation varie beaucoup d'un outil à l'autre.</p>
+    <p>Côté fidélité, les rapports techniques publient en général un alpha de Cronbach, avec 0,70 comme seuil minimal courant (Everything DiSC et Insights le citent). Ils annoncent des valeurs de 0,72 à 0,80 (Truity), de 0,84 à 0,90 (TTI) ou de 0,91 à 0,93 (Insights). Ce seuil est une convention, et l'alpha est difficile à interpréter pour des scores ipsatifs : TTI note elle-même que les outils de la théorie classique des tests ne s'appliquent pas directement au choix forcé. Ce site n'a pas calculé de fidélité ni de validité.</p>
+    <div class="warn">Ce test est un outil d'auto-découverte, pas un instrument validé. Il ne doit pas servir à recruter, évaluer ou étiqueter quelqu'un.</div>
+
+    <h3>Sources consultées</h3>
+    <ul class="src">
+      <li><a href="https://en.wikipedia.org/wiki/DISC_assessment">DISC assessment, Wikipedia (anglais)</a> : historique (Marston, Clarke), débat sur la validité. Source de synthèse, à recouper.</li>
+      <li><a href="https://www.discprofile.com/media/doc/ed/manual/History-of-DiSC-Excerpt.pdf">History of DiSC, extrait du manuel Everything DiSC (Wiley, anglais)</a> : Marston n'a pas créé d'instrument, Clarke et la liste d'adjectifs, passage au choix forcé. Source d'un éditeur.</li>
+      <li><a href="https://www.truity.com/public/documents/TechReport-DISC.pdf">Rapport technique DISC, Truity (anglais)</a> : format mixte à 38 items, alpha, analyse factorielle. Rédigé pour l'éditeur ; la partie sur la validité prédictive ne contient pas de résultats.</li>
+      <li><a href="https://images.ttisi.com/wp-content/uploads/research/2022/05/03132738/R4techman_2021_v01.pdf">Manuel technique TTI Success Insights, 2021 (anglais)</a> : format à 24 cadres, alpha, limites du calcul sur données à choix forcé.</li>
+      <li><a href="https://www.insights.com/media/2036/d_fs_04_frfr_insights-discovery-validating-the-system-factsheet.pdf">Fiche de validation Insights Discovery (français)</a> : alpha, fidélité test-retest, couleurs. Document de l'éditeur.</li>
+      <li><a href="https://www.thomas.co/sites/default/files/thomas-files/2022-04/Behaviour%20Data%20Sheet%20Jan%202021.pdf">Fiche technique Thomas International (anglais)</a> : 24 tours de quatre mots, un « plus » et un « moins » ; aucune valeur de fidélité publiée dans ce document.</li>
+      <li><a href="https://www.extendeddisc.org/how-disc-works">Extended DISC, fonctionnement (anglais)</a> : 24 questions, style naturel et style adapté.</li>
+      <li><a href="https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/memento_disc.pdf">Mémento DISC, Profil 4 (français)</a> : ce que le DISC mesure ou non, correspondance des couleurs. Document promotionnel, sans données de validité.</li>
+      <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.00806/pdf">Xiao, Liu et Li, 2017, Frontiers in Psychology (anglais)</a> : pourquoi les scores à choix forcé sont ipsatifs et ce que cela change pour la fidélité.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap">Profil DISC · outil pédagogique. Vos réponses restent dans votre navigateur.</div></footer>
+
+<script>
+const N = 24;
+const KEYS = ["D","I","S","C"];
+const WORDS = {
+  D:["Direct","Audacieux","Déterminé","Compétitif","Décideur","Indépendant","Ambitieux","Entreprenant","Volontaire","Affirmé","Tenace","Hardi","Résolu","Combatif","Battant","Franc","Ferme","Percutant","Conquérant","Intrépide","Pionnier","Assuré","Proactif","Offensif"],
+  I:["Enthousiaste","Sociable","Persuasif","Spontané","Optimiste","Expressif","Éloquent","Créatif","Exubérant","Extraverti","Charmeur","Communicatif","Démonstratif","Expansif","Entraînant","Passionné","Original","Vivant","Animé","Motivant","Enjoué","Rayonnant","Pétillant","Captivant"],
+  S:["Patient","Loyal","Calme","Attentionné","Fiable","Conciliant","Posé","Coopératif","Modeste","Constant","Accommodant","Disponible","À l'écoute","Paisible","Serviable","Régulier","Tolérant","Rassurant","Détendu","Tranquille","Délicat","Compréhensif","Apaisant","Empathique"],
+  C:["Précis","Méthodique","Rigoureux","Prudent","Organisé","Analytique","Perfectionniste","Réfléchi","Structuré","Minutieux","Logique","Objectif","Soigneux","Factuel","Vigilant","Scrupuleux","Cartésien","Exact","Sérieux","Systématique","Méticuleux","Ordonné","Prévoyant","Discipliné"]
+};
+const INFO = {
+  D:{name:"Rouge", role:"Dominant", tag:"Tend à décider vite et à viser le résultat.",
+    meaning:"Style tourné vers l'action et les résultats. Les personnes proches de cette couleur aiment relever des défis, trancher et prendre les commandes quand la situation l'exige.",
+    forces:["Décide rapidement","Garde le cap sur l'objectif","Ose se lancer là où d'autres hésitent"],
+    watch:["Peut sembler abrupt ou impatient","Peut accorder moins d'attention aux détails et aux émotions","Peut chercher à garder la main sur tout"],
+    needs:"Souvent : de l'autonomie, des défis et des résultats visibles.",
+    stress:"Sous tension, peut devenir plus autoritaire et décider sans consulter.",
+    daily:["Fixez-vous un objectif chiffré par jour, un seul.","Avant de trancher, posez une question de plus à l'équipe.","Dans un échange, laissez l'autre finir sa phrase."],
+    talk:"Allez droit au but, restez bref et factuel, proposez des options.",
+    client:"Parlez résultats et gain de temps, laissez-lui choisir entre deux offres."},
+  I:{name:"Jaune", role:"Influent", tag:"Tend à donner de l'énergie et à créer du lien.",
+    meaning:"Style tourné vers la relation et l'enthousiasme. Les personnes proches de cette couleur aiment convaincre, échanger et entraîner les autres avec elles.",
+    forces:["Communique et convainc avec aisance","Apporte de l'énergie positive au groupe","Créatif, à l'aise pour improviser"],
+    watch:["Peut se disperser ou changer souvent de sujet","Peut négliger les détails et le suivi","Peut parler beaucoup et laisser moins de place à l'écoute"],
+    needs:"Souvent : de la reconnaissance, des contacts et la liberté de s'exprimer.",
+    stress:"Sous tension, peut devenir plus brouillon, plus bavard ou plus agité.",
+    daily:["Notez vos engagements par écrit avant de quitter une conversation.","Bloquez 20 minutes de travail sans interruption.","Terminez une tâche avant d'en ouvrir une autre."],
+    talk:"Soyez chaleureux, laissez-lui la parole, valorisez ses idées.",
+    client:"Créez le contact, racontez une histoire, puis ramenez la conversation vers la décision."},
+  S:{name:"Vert", role:"Stable", tag:"Tend à être fiable, calme et à soutenir le groupe.",
+    meaning:"Style tourné vers la coopération et la régularité. Les personnes proches de cette couleur apprécient les relations de confiance et un rythme tenable.",
+    forces:["Écoute attentive et patience","Constance et fiabilité dans la durée","Contribue à la cohésion de l'équipe"],
+    watch:["Peut éviter les conflits et garder un désaccord pour soi","Peut mettre du temps à s'adapter à un changement","Peut avoir du mal à dire non"],
+    needs:"Souvent : de la sécurité, un cadre stable et une reconnaissance sincère.",
+    stress:"Sous tension, peut se replier, s'adapter en silence et finir par s'épuiser.",
+    daily:["Dites non une fois cette semaine, avec une phrase préparée.","Donnez votre avis en premier lors d'une réunion.","Posez vos questions sur un changement dès qu'il est annoncé."],
+    talk:"Prenez le temps, rassurez, avancez par étapes.",
+    client:"Mettez en avant la fiabilité et le suivi, évitez de le presser."},
+  C:{name:"Bleu", role:"Consciencieux", tag:"Tend à être précis et à analyser avant d'agir.",
+    meaning:"Style tourné vers la qualité et l'exactitude. Les personnes proches de cette couleur aiment comprendre, vérifier et travailler selon des règles claires.",
+    forces:["Rigueur et souci du détail","Esprit critique et sens de l'analyse","Travail organisé et soigné"],
+    watch:["Perfectionnisme qui peut ralentir","Peut tarder à décider faute d'informations","Peut paraître froid ou critique"],
+    needs:"Souvent : des informations fiables, du temps de réflexion et des règles claires.",
+    stress:"Sous tension, peut se refermer, trop analyser et se montrer critique.",
+    daily:["Fixez un seuil « assez bon » pour les tâches secondaires.","Fixez-vous une date limite de décision, même s'il manque encore des informations.","Ajoutez un mot positif avant chaque remarque."],
+    talk:"Donnez des faits, des chiffres, des documents, et laissez-lui du temps.",
+    client:"Apportez des preuves, un comparatif chiffré, répondez précisément à chaque question."}
+};
+const PAIRS = {
+  DI:["Moteur et communicant","Vous entraînez les autres vers un objectif avec énergie. Gardez un œil sur le rythme que vous imposez et sur les détails négligés."],
+  DS:["Persévérant et solide","Vous visez le résultat tout en restant fiable et constant. Attention aux moments où l'envie d'avancer vite entre en tension avec votre besoin de stabilité."],
+  DC:["Exigeant et rigoureux","Vous cherchez des résultats de qualité, avec méthode. Attention à la sévérité envers vous-même et envers les autres."],
+  IS:["Chaleureux et attentionné","Vous favorisez un climat de confiance et de bonne humeur. Attention à ne pas esquiver les sujets qui fâchent."],
+  IC:["Créatif et structuré","Vous associez idées et rigueur, à l'aise à l'oral comme sur dossier. Attention à la tension entre spontanéité et perfectionnisme."],
+  SC:["Posé et fiable","Vous travaillez avec constance et précision, sans faire de bruit. Attention à la prise de parole et au temps de décision."]
+};
+const DEV = {
+  D:"Entraînez-vous à décider en dix minutes sur un sujet mineur.",
+  I:"Commencez chaque échange par une question personnelle à l'autre.",
+  S:"Reformulez ce que dit l'autre avant de répondre.",
+  C:"Relisez un dossier avec une liste de contrôle de cinq points."
+};
+
+function rng(seed){let s=seed*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280;};}
+/* Ordre d'affichage : par cycle de 4 groupes, un ordre de base mélangé puis décalé d'un cran à chaque groupe.
+   Chaque couleur occupe ainsi exactement 6 fois chacune des 4 positions sur les 24 groupes. */
+const BLOCKS = [];
+for(let c=0;c<N/4;c++){
+  const base = KEYS.slice(), r = rng(c+3);
+  for(let j=3;j>0;j--){const m=Math.floor(r()*(j+1));const t=base[j];base[j]=base[m];base[m]=t;}
+  for(let off=0;off<4;off++){
+    const i = c*4+off;
+    BLOCKS.push(KEYS.map(function(_,p){const k=base[(p+off)%4];return {k:k,w:WORDS[k][i]};}));
+  }
+}
+let ans = Array.from({length:N},function(){return {most:null,least:null};});
+let cur = 0;
+const $ = function(id){return document.getElementById(id);};
+
+function renderRows(){
+  const b = BLOCKS[cur], a = ans[cur];
+  $("rows").innerHTML = b.map(function(it,i){
+    const m = a.most===i, l = a.least===i;
+    return '<li class="row"><span class="w">'+it.w+'</span><div class="pair">'+
+      '<button type="button" class="pick most'+(m?' on':'')+'" data-t="most" data-i="'+i+'" aria-pressed="'+m+'" aria-label="'+it.w+' : le plus">Le plus</button>'+
+      '<button type="button" class="pick least'+(l?' on':'')+'" data-t="least" data-i="'+i+'" aria-pressed="'+l+'" aria-label="'+it.w+' : le moins">Le moins</button>'+
+      '</div></li>';
+  }).join("");
+  const ok = a.most!==null && a.least!==null;
+  $("next").disabled = !ok;
+  $("next").textContent = cur===N-1 ? "Voir mon diagnostic" : "Suivant";
+  $("prev").disabled = cur===0;
+  $("err").textContent = "";
+}
+function renderQ(){
+  $("qnum").textContent = "Question "+(cur+1)+" sur "+N;
+  $("bar").style.width = (cur/N*100)+"%";
+  $("pg").setAttribute("aria-valuenow", String(cur));
+  renderRows();
+}
+$("start").addEventListener("click",function(){
+  $("intro-card").hidden = true; $("quiz").hidden = false; renderQ();
+});
+$("rows").addEventListener("click",function(e){
+  const btn = e.target.closest("button.pick"); if(!btn) return;
+  const i = Number(btn.dataset.i), t = btn.dataset.t, a = ans[cur];
+  const other = t==="most" ? "least" : "most";
+  if(a[t]===i){ a[t]=null; } else { a[t]=i; if(a[other]===i) a[other]=null; }
+  renderRows();
+});
+$("prev").addEventListener("click",function(){ if(cur>0){cur--;renderQ();} });
+$("next").addEventListener("click",function(){
+  const a = ans[cur];
+  if(a.most===null || a.least===null){ $("err").textContent = "Choisissez un mot « le plus » et un mot « le moins »."; return; }
+  if(cur<N-1){ cur++; renderQ(); } else { finish(); }
+});
+
+const EXTRA = {
+  D:{
+    high:"Vous prenez facilement la décision et la direction : votre entourage attend de vous un cap clair.",
+    low:"Vous laissez plus volontiers les autres trancher. Donner un avis net et fixer une échéance est votre point d'entraînement.",
+    methods:[
+      {n:"Décider, puis consulter 5 minutes", why:"Pour trancher vite sans passer à côté d'une information.", steps:["Formulez votre décision en une phrase.","Demandez à une personne concernée : « qu'est-ce que je ne vois pas ? »","Ajustez si besoin, puis annoncez la décision."]},
+      {n:"Matrice urgent / important", why:"Pour mettre votre énergie sur ce qui compte vraiment.", steps:["Listez vos tâches du jour.","Placez chacune dans une case : urgent ou non, important ou non.","Faites d'abord l'important, déléguez ce qui est urgent mais peu important."]},
+      {n:"Écoute en trois temps", why:"Pour que les autres se sentent entendus.", steps:["Laissez l'autre finir sa phrase.","Reformulez en une phrase ce que vous avez compris.","Répondez ensuite."]}
+    ]},
+  I:{
+    high:"Vous créez vite le contact et donnez du rythme aux échanges : on vous suit volontiers.",
+    low:"Vous communiquez plus sobrement. Partager vos idées à voix haute et montrer votre enthousiasme vous aide à vous faire entendre.",
+    methods:[
+      {n:"Compte rendu en trois lignes", why:"Pour que ce qui se décide à l'oral ne se perde pas.", steps:["Qu'a-t-on décidé ?","Qui fait quoi ?","Pour quand ? Envoyez le tout dans l'heure."]},
+      {n:"Blocs de concentration de 25 minutes", why:"Pour finir ce qui est commencé.", steps:["Choisissez une seule tâche.","Coupez les notifications pendant 25 minutes.","Faites 5 minutes de pause, puis recommencez."]},
+      {n:"Trois priorités du jour", why:"Pour éviter de vous disperser.", steps:["Écrivez trois tâches le matin.","Ne commencez rien d'autre avant la première.","Cochez en fin de journée et reportez le reste."]}
+    ]},
+  S:{
+    high:"Vous inspirez confiance et régularité : les autres viennent vous voir pour être écoutés.",
+    low:"Vous avancez à un rythme plus vif que la moyenne. Ralentir pour écouter et rassurer renforce vos relations.",
+    methods:[
+      {n:"Refus en trois temps", why:"Pour dire non sans conflit ni culpabilité.", steps:["« Je comprends votre demande. »","« Je ne peux pas, parce que… » en une phrase.","« Voici ce que je peux faire. »"]},
+      {n:"Parler en premier une fois par réunion", why:"Pour que votre avis compte avant que le groupe ne se soit aligné.", steps:["Préparez une phrase avant la réunion.","Dites-la dans les dix premières minutes.","Notez comment elle a été reçue."]},
+      {n:"Liste de questions sur le changement", why:"Pour garder des repères quand les choses bougent.", steps:["Qu'est-ce qui change exactement ?","Pour qui et à partir de quand ?","De quoi ai-je besoin pour m'y adapter ?"]}
+    ]},
+  C:{
+    high:"Vous vérifiez, structurez et sécurisez : on vous confie ce qui doit être juste.",
+    low:"Vous acceptez plus facilement l'approximation. Une liste de contrôle simple suffit à gagner en fiabilité.",
+    methods:[
+      {n:"Critères du « assez bon » avant de commencer", why:"Pour éviter de peaufiner sans fin.", steps:["Définissez trois critères d'acceptation.","Travaillez jusqu'à les remplir.","Livrez, puis n'améliorez que si on vous le demande."]},
+      {n:"Date limite de décision", why:"Pour sortir de l'analyse.", steps:["Fixez le jour où vous déciderez.","Listez ce qui manque encore et ce qui est réaliste d'obtenir.","Décidez ce jour-là avec ce que vous avez."]},
+      {n:"Remarque en trois temps : fait, effet, demande", why:"Pour que vos critiques soient entendues.", steps:["Décrivez le fait observé, sans jugement.","Dites l'effet qu'il a eu.","Formulez une demande précise."]}
+    ]}
+};
+KEYS.forEach(function(k){ Object.assign(INFO[k], EXTRA[k]); });
+
+const ADAPT = {
+  D:{I:"Prenez deux minutes de lien avant d'aborder le sujet.", S:"Ralentissez, laissez du temps et rassurez avant de demander un changement.", C:"Apportez des faits et laissez-lui le temps de vérifier."},
+  I:{D:"Résumez en trois phrases et proposez une décision.", S:"Ralentissez et écoutez avant de proposer.", C:"Préparez chiffres et documents, évitez d'improviser."},
+  S:{D:"Dites clairement ce dont vous avez besoin, sans détour.", I:"Montrez de l'enthousiasme et laissez-lui la parole un moment.", C:"Donnez des détails précis et respectez ses délais."},
+  C:{D:"Commencez par la conclusion, les détails viennent ensuite.", I:"Laissez de la place à l'échange avant de sortir les chiffres.", S:"Prenez le temps de la relation et ne critiquez pas devant les autres."}
+};
+const LEVEL_TXT = {
+  "Très présent":"Cette couleur guide vos réflexes : elle s'exprime presque toujours en premier.",
+  "Présent":"Cette couleur fait partie de vos réflexes : vous l'activez facilement.",
+  "Modéré":"Cette couleur est disponible sans être votre premier réflexe : vous l'utilisez selon la situation.",
+  "Discret":"Cette couleur demande un effort : vous l'utilisez peu spontanément, mais elle peut se développer."
+};
+
+function score(){
+  const most={D:0,I:0,S:0,C:0}, least={D:0,I:0,S:0,C:0}, net={}, pct={}, mp={}, lp={};
+  ans.forEach(function(a,q){
+    if(a.most===null || a.least===null) return;
+    most[BLOCKS[q][a.most].k]++; least[BLOCKS[q][a.least].k]++;
+  });
+  KEYS.forEach(function(k){
+    net[k]=most[k]-least[k];
+    pct[k]=(net[k]+N)*100/(4*N);
+    mp[k]=most[k]*100/N;
+    lp[k]=least[k]*100/N;
+  });
+  const rank = KEYS.slice().sort(function(x,y){
+    return (pct[y]-pct[x]) || (most[y]-most[x]) || (KEYS.indexOf(x)-KEYS.indexOf(y));
+  });
+  const x=(pct.I+pct.S-pct.D-pct.C)/100, y=(pct.D+pct.I-pct.S-pct.C)/100;
+  return {most:most,least:least,net:net,pct:pct,mp:mp,lp:lp,shown:pct,rank:rank,x:x,y:y};
+}
+function level(p){ return p>=35?"Très présent":p>=28?"Présent":p>=22?"Modéré":"Discret"; }
+function fmt(n){ return n.toLocaleString("fr-FR",{maximumFractionDigits:2}); }
+function fmt1(n){ return n.toLocaleString("fr-FR",{maximumFractionDigits:1}); }
+function tied(s,i){ return s.pct[s.rank[i]]===s.pct[s.rank[i+1]]; }
+function sgn(n){ return n>0?"+"+n:String(n).replace("-","−"); }
+function ul(a){ return "<ul>"+a.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>"; }
+
+function radarSVG(s){
+  const cx=190, cy=150, R=100;
+  const ax={D:[0,-1],I:[1,0],S:[0,1],C:[-1,0]};
+  const P=function(k,p){const r=Math.min(p,50)/50*R;return (cx+ax[k][0]*r).toFixed(1)+","+(cy+ax[k][1]*r).toFixed(1);};
+  const ring=function(p){return KEYS.map(function(k){return P(k,p);}).join(" ");};
+  const axes=KEYS.map(function(k){return `<line x1="${cx}" y1="${cy}" x2="${cx+ax[k][0]*R}" y2="${cy+ax[k][1]*R}" stroke="var(--line)"/>`;}).join("");
+  const dots=KEYS.map(function(k){const p=P(k,s.pct[k]).split(",");return `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--${k})" stroke="var(--surface)" stroke-width="2"/>`;}).join("");
+  const lab=function(k,x,y,anchor){return `<text class="n" x="${x}" y="${y}" text-anchor="${anchor}">${INFO[k].name}</text><text class="t" x="${x}" y="${y+15}" text-anchor="${anchor}">${fmt(s.pct[k])} %</text>`;};
+  const aria="Toile d'araignée : "+KEYS.map(function(k){return INFO[k].name+" "+fmt(s.pct[k])+" %";}).join(", ");
+  return `<svg viewBox="0 0 380 300" role="img" aria-label="${aria}">`+
+    `<polygon points="${ring(50)}" fill="none" stroke="var(--line)"/>`+
+    `<polygon points="${ring(25)}" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>`+
+    axes+
+    `<polygon points="${ring(0)}" fill="none"/>`+
+    `<polygon points="${KEYS.map(function(k){return P(k,s.pct[k]);}).join(" ")}" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`+
+    dots+
+    `<text class="t" x="${cx+50/2+6}" y="${cy+50/2+6}">25 %</text><text class="t" x="${cx+100/2+6}" y="${cy+100/2+6}">50 %</text>`+
+    lab("D",cx,cy-R-26,"middle")+lab("I",cx+R+14,cy-4,"start")+lab("S",cx,cy+R+22,"middle")+lab("C",cx-R-14,cy-4,"end")+
+    `</svg>`;
+}
+function mapSVG(s){
+  const cx=190, cy=150, hw=140, hh=116;
+  const px=Math.max(-1,Math.min(1,s.x))*hw+cx, py=cy-Math.max(-1,Math.min(1,s.y))*hh;
+  const quad=function(k,x,y){return `<rect x="${x}" y="${y}" width="${hw}" height="${hh}" fill="var(--${k})" fill-opacity=".16"/>`;};
+  const aria="Carte de positionnement : "+quadName(s);
+  return `<svg viewBox="0 0 380 300" role="img" aria-label="${aria}">`+
+    quad("D",cx-hw,cy-hh)+quad("I",cx,cy-hh)+quad("C",cx-hw,cy)+quad("S",cx,cy)+
+    `<line x1="${cx}" y1="${cy-hh}" x2="${cx}" y2="${cy+hh}" stroke="var(--line)"/><line x1="${cx-hw}" y1="${cy}" x2="${cx+hw}" y2="${cy}" stroke="var(--line)"/>`+
+    `<text class="n" x="${cx-hw+8}" y="${cy-hh+20}">Rouge</text><text class="n" x="${cx+hw-8}" y="${cy-hh+20}" text-anchor="end">Jaune</text>`+
+    `<text class="n" x="${cx-hw+8}" y="${cy+hh-10}">Bleu</text><text class="n" x="${cx+hw-8}" y="${cy+hh-10}" text-anchor="end">Vert</text>`+
+    `<text class="t" x="${cx}" y="${cy-hh-8}" text-anchor="middle">Rythme rapide</text><text class="t" x="${cx}" y="${cy+hh+18}" text-anchor="middle">Rythme posé</text>`+
+    `<text class="t" x="${cx-hw+8}" y="${cy-6}">Tâche</text><text class="t" x="${cx+hw-8}" y="${cy-6}" text-anchor="end">Relation</text>`+
+    `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="var(--accent)"/>`+
+    `</svg>`;
+}
+function quadName(s){
+  if(Math.hypot(s.x,s.y)<0.12) return "près du centre, profil polyvalent";
+  const k = s.y>=0 ? (s.x>=0?"I":"D") : (s.x>=0?"S":"C");
+  return "zone "+INFO[k].name.toLowerCase()+" ("+(s.x>=0?"côté relation":"côté tâche")+", rythme "+(s.y>=0?"rapide":"posé")+")";
+}
+function groupBars(s){
+  const mx=Math.max.apply(null,KEYS.map(function(k){return Math.max(s.mp[k],s.lp[k]);}).concat([30]));
+  const sc=Math.ceil(mx/10)*10;
+  const bar=function(k,lbl,v,hatch){
+    const st = hatch ? `background:repeating-linear-gradient(135deg,var(--${k}) 0 4px,transparent 4px 8px);border:1px solid var(--${k})` : `background:var(--${k})`;
+    return `<div class="bar wide"><span>${INFO[k].name}, ${lbl}</span><div class="track${hatch?" hatch":""}"><div class="fill" style="width:${v/sc*100}%;${st}"></div><i class="mark" style="left:${25/sc*100}%"></i></div><span class="v">${fmt1(v)} %</span></div>`;
+  };
+  return {html:KEYS.map(function(k){return bar(k,"choisi",s.mp[k],false)+bar(k,"évité",s.lp[k],true);}).join(""), sc:sc};
+}
+function methodsHTML(d){
+  return '<div class="mgrid">'+d.methods.map(function(m,i){
+    return `<div class="mb"><h5>${i+1}. ${m.n}</h5><p>${m.why}</p><ol>${m.steps.map(function(t){return "<li>"+t+"</li>";}).join("")}</ol></div>`;
+  }).join("")+'</div>';
+}
+
+let lastSummary = "";
+function finish(){
+  const s = score();
+  const r = s.rank, first=r[0], second=r[1], weakest=r[3];
+  const pairKey = [first,second].sort(function(a,b){return KEYS.indexOf(a)-KEYS.indexOf(b);}).join("");
+  const pair = PAIRS[pairKey];
+  const balanced = tied(s,0) && tied(s,1) && tied(s,2);
+  const anyTie = tied(s,0) || tied(s,1) || tied(s,2);
+  const weakTie = tied(s,2);
+
+  const stack = KEYS.map(function(k){
+    const dk = k==="I" ? ' class="dk"' : "";
+    return '<div'+dk+' style="width:'+s.pct[k]+'%;background:var(--'+k+')" title="'+INFO[k].name+' '+fmt(s.shown[k])+' %">'+(s.shown[k]>=9?fmt(s.shown[k])+' %':'')+'</div>';
+  }).join("");
+  const legend = KEYS.map(function(k){return '<span><i style="background:var(--'+k+')"></i>'+INFO[k].name+' '+fmt(s.shown[k])+' %</span>';}).join("");
+  const bars = KEYS.map(function(k){
+    return '<div class="bar"><span>'+INFO[k].name+'</span><div class="track"><div class="fill" style="width:'+Math.min(100,s.pct[k]/50*100)+'%;background:var(--'+k+')"></div><i class="mark" style="left:50%"></i></div><span class="v">'+fmt(s.shown[k])+' %</span></div>';
+  }).join("");
+  const rows = KEYS.map(function(k){
+    return '<tr><td>'+INFO[k].name+' · '+INFO[k].role+'</td><td class="num">'+s.most[k]+'</td><td class="num">'+s.least[k]+'</td><td class="num">'+sgn(s.net[k])+'</td><td>'+level(s.shown[k])+'</td></tr>';
+  }).join("");
+  const gb = groupBars(s);
+
+  const cards = r.map(function(k,idx){
+    const d = INFO[k], lv = level(s.shown[k]);
+    const toMethods = balanced || idx<2;
+    const read = '<div class="read"><h4>COMMENT LIRE VOTRE SCORE</h4><p><strong>'+fmt(s.shown[k])+' % · '+lv+'.</strong> '+LEVEL_TXT[lv]+'</p><p>'+(s.shown[k]>=28?d.high:d.low)+'</p></div>';
+    const tail = toMethods
+      ? '<div><h4>MÉTHODES POUR VOTRE QUOTIDIEN</h4>'+methodsHTML(d)+'</div>'
+      : '<div><h4>POUR DÉVELOPPER CETTE COULEUR</h4><p>'+DEV[k]+'</p></div>';
+    return '<details class="color-card" open style="border-top-color:var(--'+k+')"><summary><div><h3>'+d.name+' · '+d.role+'</h3><div class="note" style="margin:2px 0 0">'+d.tag+'</div></div><span class="badge">'+(idx+1)+'<sup>e</sup> · '+fmt(s.shown[k])+' % · '+lv+'</span></summary>'+
+      '<div class="cc-body"><p>'+d.meaning+'</p>'+read+
+      '<div class="two"><div><h4>FORCES</h4>'+ul(d.forces)+'</div><div><h4>POINTS DE VIGILANCE</h4>'+ul(d.watch)+'</div></div>'+
+      '<div class="two"><div><h4>BESOINS</h4><p>'+d.needs+'</p></div><div><h4>SOUS PRESSION</h4><p>'+d.stress+'</p></div></div>'+
+      '<div><h4>RÉFLEXES SIMPLES</h4>'+ul(d.daily)+'</div>'+
+      '<div class="two"><div><h4>POUR LUI PARLER</h4><p>'+d.talk+'</p></div><div><h4>EN RELATION CLIENT</h4><p>'+d.client+'</p></div></div>'+
+      tail+'</div></details>';
+  }).join("");
+
+  const tieNote = balanced
+    ? '<p class="note">Vos quatre couleurs ont exactement le même score : aucune ne ressort. L\'ordre des fiches ci-dessous n\'a donc pas de signification.</p>'
+    : anyTie ? '<p class="note">Au moins deux couleurs ont le même pourcentage. Leur ordre est départagé par le nombre de « plus » puis, à défaut, par l\'ordre D, I, S, C : il n\'a pas de signification réelle.</p>' : '';
+
+  const m1 = INFO[first].methods;
+  const plan = balanced
+    ? '<ol><li><strong>Observez vos réflexes.</strong> Un profil équilibré peut refléter une vraie polyvalence, mais aussi des réponses données au hasard ou selon des contextes différents. Refaites le test en pensant à une seule situation précise.</li>'+
+      '<li><strong>Adaptez-vous aux autres.</strong> Repérez la couleur de votre interlocuteur et reprenez le conseil « pour lui parler » de sa fiche.</li></ol>'
+    : '<ol>'+
+      '<li><strong>Semaine 1 : '+m1[0].n+'.</strong> Appliquez-la à au moins trois situations réelles et notez ce qui change.</li>'+
+      '<li><strong>Semaine 2 : '+m1[1].n+'.</strong> Gardez la méthode de la semaine 1 pour les moments où elle compte.</li>'+
+      '<li><strong>Semaine 3 : '+m1[2].n+'.</strong> Choisissez une situation où vous la ratez d\'habitude.</li>'+
+      '<li><strong>Semaine 4 : développez votre '+INFO[weakest].name.toLowerCase()+'</strong> ('+(weakTie?'l\'une des couleurs les plus discrètes':'couleur la plus discrète')+'). '+DEV[weakest]+' Refaites ensuite le test pour comparer, en gardant à l\'esprit qu\'un écart de quelques points n\'est pas significatif.</li></ol>';
+
+  const adapt = balanced ? '' :
+    '<section id="g-adapt"><div class="card"><h2 class="sec">Adapter votre style aux autres couleurs</h2><p class="note" style="margin-top:0">Votre couleur la plus présente est le '+INFO[first].name.toLowerCase()+'. Voici comment ajuster votre façon de faire avec chacune des trois autres.</p><div class="tbl"><table><thead><tr><th>Face à une personne</th><th>Ce que vous pouvez faire</th></tr></thead><tbody>'+
+    KEYS.filter(function(k){return k!==first;}).map(function(k){return '<tr><td>'+INFO[k].name+' · '+INFO[k].role+'</td><td>'+ADAPT[first][k]+'</td></tr>';}).join("")+
+    '</tbody></table></div></div></section>';
+
+  const title = balanced ? 'Profil équilibré'
+    : tied(s,0) ? INFO[first].name+' et '+INFO[second].name.toLowerCase()+' à égalité : '+pair[0].toLowerCase()
+    : INFO[first].name+' puis '+INFO[second].name.toLowerCase()+' : '+pair[0].toLowerCase();
+  const lead = balanced ? 'Aucune couleur ne domine nettement dans vos réponses. Ce résultat se lit comme un profil polyvalent, ou comme un test à refaire dans un contexte plus précis.' : pair[1];
+  const stackLabel = 'Répartition des couleurs : '+KEYS.map(function(k){return INFO[k].name+' '+fmt(s.shown[k])+' %';}).join(', ');
+
+  $("diagnostic").innerHTML =
+    '<section class="res-head" aria-labelledby="r-title"><div class="card">'+
+      '<div class="eyebrow">VOTRE COMPTE RENDU</div>'+
+      '<h2 id="r-title">'+title+'</h2>'+
+      '<p>'+lead+'</p>'+
+      '<div class="stack" role="img" aria-label="'+stackLabel+'">'+stack+'</div>'+
+      '<div class="legend">'+legend+'</div>'+tieNote+
+      '<nav class="toc" aria-label="Sommaire du compte rendu"><a href="#g-graph">Graphiques</a><a href="#g-detail">Détail chiffré</a><a href="#g-couleurs">Vos couleurs</a>'+(balanced?'':'<a href="#g-adapt">Adapter son style</a>')+'<a href="#g-plan">Plan sur 4 semaines</a></nav>'+
+    '</div></section>'+
+    '<section id="g-graph"><h2 class="sec">Vos graphiques</h2>'+
+      '<div class="charts two-c">'+
+        '<div class="card chart"><h3>Toile d\'araignée</h3><p class="note" style="margin:0 0 6px">Profil global. Trait pointillé : 25 %, la moyenne. Cadre extérieur : 50 %, le maximum possible.</p>'+radarSVG(s)+'</div>'+
+        '<div class="card chart"><h3>Carte de positionnement</h3><p class="note" style="margin:0 0 6px">Votre profil global sur deux axes : tâche ou relation, rythme rapide ou posé.</p>'+mapSVG(s)+'<p class="note" style="margin-top:6px">Votre point se situe en '+quadName(s)+'.</p></div>'+
+      '</div>'+
+      '<div class="card chart" style="margin-top:14px"><h3>Ce que vous choisissez et ce que vous évitez</h3><p class="note" style="margin:0 0 8px">Part de vos mots choisis « le plus » (barre pleine) et « le moins » (barre hachurée), couleur par couleur. Trait pointillé : 25 %. Échelle de 0 à '+gb.sc+' %.</p><div class="bars">'+gb.html+'</div></div>'+
+    '</section>'+
+    '<section id="g-detail"><div class="card"><h2 class="sec">Détail chiffré du profil global</h2>'+
+      '<div class="bars">'+bars+'</div>'+
+      '<p class="note">Barres sur une échelle de 0 à 50 %, trait pointillé à 25 % (moyenne). Les pourcentages sont arrondis à deux décimales, le total peut donc différer de 0,01 point.</p>'+
+      '<div class="tbl"><table><thead><tr><th>Couleur</th><th>Choisi « plus »</th><th>Choisi « moins »</th><th>Score net</th><th>Niveau</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '</div></section>'+
+    '<section id="g-couleurs"><h2 class="sec">Vos couleurs, de la plus à la moins présente</h2><div class="cols">'+cards+'</div></section>'+
+    adapt+
+    '<section id="g-plan" class="plan"><div class="card"><h2 class="sec">Votre plan sur 4 semaines</h2>'+plan+
+      '<div class="actions"><button class="btn primary" id="copy" type="button">Copier le résumé</button><button class="btn" id="redo" type="button">Refaire le test</button></div>'+
+      '<div class="note" id="copied" role="status"></div>'+
+    '</div></section>';
+
+  lastSummary = "Profil DISC : "+(balanced ? "profil équilibré" : INFO[first].name+" ("+fmt(s.shown[first])+" %) "+(tied(s,0)?"à égalité avec ":"puis ")+INFO[second].name+" ("+fmt(s.shown[second])+" %)")+".\n"+
+    KEYS.map(function(k){return INFO[k].name+" "+fmt(s.shown[k])+" %";}).join(" · ")+"\n"+
+    (balanced ? lead : pair[0]+" : "+pair[1])+"\n"+
+    "Positionnement : "+quadName(s)+"."+
+    (balanced ? "" : "\nMéthodes à tester : "+m1.map(function(m){return m.n;}).join(" ; ")+".");
+
+  $("test").hidden = true; $("intro").hidden = true;
+  $("diagnostic").hidden = false; $("navdiag").hidden = false;
+  window.scrollTo(0,0);
+  $("copy").addEventListener("click",function(){
+    try{
+      navigator.clipboard.writeText(lastSummary).then(function(){$("copied").textContent="Résumé copié.";},function(){$("copied").textContent="Copie refusée par le navigateur.";});
+    }catch(e){ $("copied").textContent="Copie refusée par le navigateur."; }
+  });
+  $("redo").addEventListener("click",function(){
+    ans = Array.from({length:N},function(){return {most:null,least:null};});
+    cur = 0;
+    $("diagnostic").hidden = true; $("navdiag").hidden = true;
+    $("test").hidden = false; $("intro").hidden = false;
+    $("quiz").hidden = true; $("intro-card").hidden = false;
+    window.scrollTo(0,0);
+  });
+}
+
+</script>
+</body>
+</html>
