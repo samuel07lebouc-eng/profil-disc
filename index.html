@@ -157,16 +157,16 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
   <div class="hero" id="intro">
     <h1>Découvrez votre profil DISC</h1>
     <p class="lead">24 questions à choix forcé, puis un compte rendu complet : quatre graphiques, la lecture de chacune de vos couleurs et des méthodes concrètes pour votre quotidien.</p>
-    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Scores transmis anonymement</li></ul>
+    <ul class="chips"><li>24 questions</li><li>10 minutes environ</li><li>Résultat immédiat</li><li>Scores transmis sans nom</li></ul>
   </div>
 
   <section id="test" aria-labelledby="t-title">
     <div class="card">
       <div id="intro-card">
         <h2 id="t-title" style="font-size:1.3rem;margin-bottom:8px">Comment répondre</h2>
-        <p style="color:var(--muted)">Chaque question présente quatre mots. Choisissez celui qui vous décrit <strong>le plus</strong> et celui qui vous décrit <strong>le moins</strong>, dans votre contexte habituel de travail ou d'études. Répondez selon ce que vous faites vraiment, pas selon ce que vous voudriez être.</p>
+        <p style="color:var(--muted)">Chaque question présente quatre mots. Choisissez celui qui vous décrit <strong>le plus</strong> et celui qui vous décrit <strong>le moins</strong>, dans votre contexte habituel de travail ou d'études. Répondez selon ce que vous faites vraiment, pas selon ce que vous voudriez être. Si aucun mot ne vous correspond, choisissez le moins faux : ne cherchez pas le mot le plus flatteur.</p>
         <div class="send" style="margin-top:14px">
-          <p class="note" style="margin-top:0">À la fin du test, vos quatre pourcentages et le titre de votre profil sont transmis de façon anonyme à l'auteur du site, pour voir comment les participants se répartissent. Aucun nom, aucun email, aucune réponse détaillée n'est envoyé. Les données sont reçues par le service Jotform.</p>
+          <p class="note" style="margin-top:0">À la fin du test, vos quatre pourcentages et le titre de votre profil sont transmis sans nom ni e-mail à l'auteur du site, pour voir comment les participants se répartissent. Aucune réponse détaillée n'est envoyée. Les données sont reçues par le service Jotform (États-Unis), qui peut conserver des données techniques d'envoi (date, éventuellement adresse IP). Pour demander la suppression, contactez la personne qui vous a donné le lien.</p>
           <label class="c" for="optout"><input type="checkbox" id="optout"><span>Je ne souhaite pas transmettre mon résultat.</span></label>
         </div>
         <div class="actions"><button class="btn primary" id="start" type="button">Commencer le test</button></div>
@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
         <div class="qhead"><span id="qnum">Question 1 sur 24</span><span>Un « plus » et un « moins » par question</span></div>
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="pg"><b id="bar"></b></div>
         <h2 class="qtitle">Quel mot vous décrit le plus, lequel le moins ?</h2>
-        <p class="qhelp">Les quatre mots sont tous positifs. Il n'y a pas de bonne réponse.</p>
+        <p class="qhelp">Les quatre mots sont proposés comme des qualités, mais certains peuvent vous paraître moins flatteurs que d'autres : choisissez quand même celui qui vous ressemble le plus. Il n'y a pas de bonne réponse.</p>
         <ul class="rows" id="rows"></ul>
         <div class="err" id="err" role="status"></div>
         <div class="nav-q">
@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
 
   <section id="methode" class="method" aria-labelledby="m-title">
     <h2 id="m-title" style="font-size:1.5rem;margin-bottom:10px">Méthode et limites</h2>
-    <p>Le modèle DISC vient du psychologue William Moulton Marston, qui a décrit quatre types de comportement dans son livre de 1928, <em>Emotions of Normal People</em>. Il les nommait alors dominance, incitation (« inducement »), soumission et conformité ; les noms Dominant, Influent, Stable et Consciencieux sont venus plus tard. D'après l'éditeur d'Everything DiSC, Marston n'a lui-même construit aucun instrument de mesure. Le premier questionnaire d'auto-évaluation tiré de sa théorie est l'Activity Vector Analysis du psychologue du travail Walter Clarke, en 1956 : une simple liste d'adjectifs à cocher. Le format à choix forcé en groupes de quatre mots est apparu environ dix ans plus tard, puis a été repris dans les versions DISC commerciales.</p>
+    <p>Le modèle DISC vient du psychologue William Moulton Marston, qui a décrit quatre réponses émotionnelles à l'environnement dans son livre de 1928, <em>Emotions of Normal People</em>. Il les nommait alors dominance, incitation (« inducement »), soumission et conformité ; les noms Dominant, Influent, Stable et Consciencieux sont venus plus tard. D'après l'éditeur d'Everything DiSC, Marston n'a lui-même construit aucun instrument de mesure. Le premier questionnaire d'auto-évaluation tiré de sa théorie est l'Activity Vector Analysis du psychologue du travail Walter Clarke, en 1956 : une simple liste d'adjectifs à cocher. Le format à choix forcé en groupes de quatre mots est apparu environ dix ans plus tard, puis a été repris dans les versions DISC commerciales.</p>
 
     <h3>Trois façons de mesurer le DISC</h3>
     <div class="tbl">
@@ -206,14 +206,16 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
     <p class="note">Les outils professionnels consultés comptent environ 24 à 28 questions : 24 groupes de quatre mots chez Thomas International, 24 « cadres » chez TTI Success Insights, 24 questions chez Extended DISC, 28 groupes dans la version DiSC Classic. Ce site en compte 24, comme la plupart de ces outils, mais il n'a été ni étalonné ni testé statistiquement. Les couleurs aussi varient d'un éditeur à l'autre : Rouge, Jaune, Vert et Bleu sont courants (Profil 4, Insights) mais ne sont pas universels.</p>
 
     <h3>Comment ce site calcule votre résultat</h3>
-    <p>Chaque mot est rattaché à une couleur : Rouge (Dominant), Jaune (Influent), Vert (Stable), Bleu (Consciencieux). Un mot choisi « le plus » donne +1 à sa couleur, un mot choisi « le moins » donne −1. Le score net de chaque couleur va donc de −24 à +24. Il est converti en pourcentage avec la formule (net + 24) ÷ 96. Les quatre pourcentages totalisent 100 % et une répartition parfaitement équilibrée donne 25 % partout.</p>
+    <p>Chaque mot est rattaché à une couleur : Rouge (Dominant), Jaune (Influent), Vert (Stable), Bleu (Consciencieux). Un mot choisi « le plus » donne +1 à sa couleur, un mot choisi « le moins » donne −1. Le score net de chaque couleur va donc de −24 à +24. Il est converti en pourcentage avec la formule (net + 24) ÷ 96. Les quatre pourcentages totalisent 100 % et une répartition parfaitement équilibrée donne 25 % partout. Ces pourcentages se répartissent toujours sur 100 % : monter une couleur en fait baisser une autre, et ils ne disent pas si vous êtes plus ou moins « rouge » qu'une autre personne.</p>
     <p>Les outils professionnels présentent en général plusieurs vues d'un même résultat. Ce site en propose trois : le profil global (différence entre « plus » et « moins »), la part de « plus » (ce que vous choisissez) et la part de « moins » (ce que vous évitez), chacune sur 100 %. Contrairement à Extended DISC, il ne sépare pas un style naturel d'un style adapté : la comparaison « choisi / évité » est un simple repère de lecture.</p><p>Le graphique en toile d'araignée place chaque couleur sur son axe, avec 25 % comme moyenne et 50 % comme maximum possible. La carte de positionnement reprend les quatre quadrants habituels du DISC : horizontalement tâche (gauche) ou relation (droite), verticalement rythme rapide (haut) ou posé (bas). Votre point est calculé à partir du profil global : horizontal = (Jaune + Vert − Rouge − Bleu) ÷ 100, vertical = (Rouge + Jaune − Vert − Bleu) ÷ 100. Ces formules sont propres à ce site.</p>
-    <p>Un pourcentage de 35 % ou plus est lu comme très présent, de 28 % à moins de 35 % comme présent, de 22 % à moins de 28 % comme modéré, en dessous de 22 % comme discret. Ces seuils sont des repères de lecture fixés pour ce site, pas des normes publiées. En cas d'égalité entre deux couleurs, l'ordre est départagé par le nombre de « plus », puis par l'ordre D, I, S, C, ce qui n'a pas de valeur psychologique.</p>
+    <p>Un pourcentage de 35 % ou plus est lu comme très présent, de 28 % à moins de 35 % comme présent, de 22 % à moins de 28 % comme modéré, de 17 % à moins de 22 % comme plutôt discret, en dessous de 17 % comme discret. Ces seuils sont des repères de lecture fixés pour ce site, pas des normes publiées. En cas d'égalité entre deux couleurs, l'ordre est départagé par le nombre de « plus », puis par l'ordre D, I, S, C, ce qui n'a pas de valeur psychologique.</p>
 
     <h3>Ce que le DISC ne dit pas</h3>
     <p>Le DISC décrit des styles de communication et de comportement. Il ne mesure ni l'intelligence, ni les aptitudes, ni les valeurs, ni la santé mentale. Votre résultat dépend aussi du contexte auquel vous pensez en répondant : Extended DISC, par exemple, distingue un style naturel d'un style adapté à la situation.</p>
     <p>Sa validité scientifique est débattue. Les synthèses disponibles notent qu'il n'a pas démontré sa capacité à prédire la performance au travail, et que la structure à quatre dimensions indépendantes n'est pas clairement confirmée par les études indépendantes. Une grande partie des données de fidélité et de validité vient des éditeurs eux-mêmes, et la qualité de la documentation varie beaucoup d'un outil à l'autre.</p>
     <p>Côté fidélité, les rapports techniques publient en général un alpha de Cronbach, avec 0,70 comme seuil minimal courant (Everything DiSC et Insights le citent). Ils annoncent des valeurs de 0,72 à 0,80 (Truity), de 0,84 à 0,90 (TTI) ou de 0,91 à 0,93 (Insights). Ce seuil est une convention, et l'alpha est difficile à interpréter pour des scores ipsatifs : TTI note elle-même que les outils de la théorie classique des tests ne s'appliquent pas directement au choix forcé. Ce site n'a pas calculé de fidélité ni de validité.</p>
+    <p>Sur la fiabilité de ce site, des simulations informatiques (réponses simulées, pas de vraies personnes) indiquent qu'un pourcentage varie d'environ 5 points d'une passation à l'autre et qu'un écart de moins de 9 points entre deux couleurs ne permet pas de dire laquelle domine. Tous les seuils de lecture (écarts de 4, 9 et 15 points, étendues de 12 et 20 points, niveaux de 17, 22, 28 et 35 %) sont des repères arbitraires fixés par l'auteur, pas des normes. Le choix et la répartition des mots n'ont pas été testés auprès de participants : certains mots sont plus flatteurs que d'autres, ce qui peut gonfler une couleur.</p>
+    <p>Les chercheurs comparent souvent le DISC au modèle des Cinq Grands traits (Big Five), plus étudié. Les couleurs ne correspondent pas une à une à ces traits : d'après une analyse en ligne non publiée de 123test (plus de 9 000 participants), chaque couleur recoupe environ deux traits ; le jaune est lié à l'extraversion, par exemple, alors que le bleu l'est négativement. Ce résultat est un instantané de votre manière de répondre dans un contexte donné : refaites le test dans une autre situation et il peut changer.</p>
     <div class="warn">Ce test est un outil d'auto-découverte, pas un instrument validé. Il ne doit pas servir à recruter, évaluer ou étiqueter quelqu'un.</div>
 
     <h3>Sources consultées</h3>
@@ -226,27 +228,28 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
       <li><a href="https://www.thomas.co/sites/default/files/thomas-files/2022-04/Behaviour%20Data%20Sheet%20Jan%202021.pdf">Fiche technique Thomas International (anglais)</a> : 24 tours de quatre mots, un « plus » et un « moins » ; aucune valeur de fidélité publiée dans ce document.</li>
       <li><a href="https://www.extendeddisc.org/how-disc-works">Extended DISC, fonctionnement (anglais)</a> : 24 questions, style naturel et style adapté.</li>
       <li><a href="https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/memento_disc.pdf">Mémento DISC, Profil 4 (français)</a> : ce que le DISC mesure ou non, correspondance des couleurs. Document promotionnel, sans données de validité.</li>
+      <li><a href="https://www.123test.com/content/disc-vs-big-five-123test.pdf">DISC et Big Five, 123test (anglais)</a> : corrélations entre couleurs et traits sur plus de 9 000 répondants. Analyse en ligne non publiée dans une revue.</li>
       <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.00806/pdf">Xiao, Liu et Li, 2017, Frontiers in Psychology (anglais)</a> : pourquoi les scores à choix forcé sont ipsatifs et ce que cela change pour la fidélité.</li>
     </ul>
   </section>
 </main>
-<footer><div class="wrap">Test personnalité - DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls vos quatre pourcentages et le titre de votre profil sont transmis, de façon anonyme, sauf si vous le refusez avant de commencer.</div></footer>
+<footer><div class="wrap">Test personnalité - DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls vos quatre pourcentages et le titre de votre profil sont transmis, sans nom ni e-mail, sauf si vous le refusez avant de commencer.</div></footer>
 
 <script>
 const N = 24;
 const JF = "263356660038055";
 const KEYS = ["D","I","S","C"];
 const WORDS = {
-  D:["Direct","Audacieux","Déterminé","Compétitif","Décideur","Indépendant","Ambitieux","Entreprenant","Volontaire","Affirmé","Tenace","Hardi","Résolu","Combatif","Battant","Franc","Ferme","Percutant","Conquérant","Intrépide","Pionnier","Assuré","Proactif","Offensif"],
-  I:["Enthousiaste","Sociable","Persuasif","Spontané","Optimiste","Expressif","Éloquent","Créatif","Exubérant","Extraverti","Charmeur","Communicatif","Démonstratif","Expansif","Entraînant","Passionné","Original","Vivant","Animé","Motivant","Enjoué","Rayonnant","Pétillant","Captivant"],
-  S:["Patient","Loyal","Calme","Attentionné","Fiable","Conciliant","Posé","Coopératif","Modeste","Constant","Accommodant","Disponible","À l'écoute","Paisible","Serviable","Régulier","Tolérant","Rassurant","Détendu","Tranquille","Délicat","Compréhensif","Apaisant","Empathique"],
-  C:["Précis","Méthodique","Rigoureux","Prudent","Organisé","Analytique","Perfectionniste","Réfléchi","Structuré","Minutieux","Logique","Objectif","Soigneux","Factuel","Vigilant","Scrupuleux","Cartésien","Exact","Sérieux","Systématique","Méticuleux","Ordonné","Prévoyant","Discipliné"]
+  D:["Direct","Audacieux","Déterminé","Compétitif","Décideur","Indépendant","Ambitieux","Entreprenant","Volontaire","Affirmé","Tenace","Osé","Résolu","Courageux","Battant","Franc","Ferme","Percutant","Conquérant","Intrépide","Pionnier","Assuré","Initiateur","Meneur"],
+  I:["Enthousiaste","Sociable","Persuasif","Spontané","Optimiste","Expressif","Éloquent","Créatif","Joyeux","Extraverti","Convivial","Communicatif","Démonstratif","Expansif","Entraînant","Passionné","Original","Vivant","Animé","Motivant","Enjoué","Rayonnant","Dynamique","Captivant"],
+  S:["Patient","Loyal","Calme","Attentionné","Stable","Conciliant","Posé","Coopératif","Modeste","Constant","Accommodant","Disponible","À l'écoute","Paisible","Serviable","Régulier","Tolérant","Rassurant","Détendu","Tranquille","Délicat","Compréhensif","Apaisant","Empathique"],
+  C:["Précis","Méthodique","Rigoureux","Prudent","Organisé","Analytique","Consciencieux","Réfléchi","Structuré","Minutieux","Logique","Objectif","Soigneux","Factuel","Vigilant","Scrupuleux","Raisonné","Exact","Sérieux","Systématique","Méticuleux","Ordonné","Prévoyant","Discipliné"]
 };
 const INFO = {
   D:{name:"Rouge", role:"Dominant", tag:"Tend à décider vite et à viser le résultat.",
     meaning:"Style tourné vers l'action et les résultats. Les personnes proches de cette couleur aiment relever des défis, trancher et prendre les commandes quand la situation l'exige.",
     forces:["Décide rapidement","Garde le cap sur l'objectif","Ose se lancer là où d'autres hésitent"],
-    watch:["Peut sembler abrupt ou impatient","Peut accorder moins d'attention aux détails et aux émotions","Peut chercher à garder la main sur tout"],
+    watch:["Peut aller droit au but d'une façon que d'autres perçoivent comme brusque","Peut accorder moins d'attention aux détails et aux émotions","Peut chercher à garder la main sur tout"],
     needs:"Souvent : de l'autonomie, des défis et des résultats visibles.",
     stress:"Sous tension, peut devenir plus autoritaire et décider sans consulter.",
     daily:["Fixez-vous un objectif chiffré par jour, un seul.","Avant de trancher, posez une question de plus à l'équipe.","Dans un échange, laissez l'autre finir sa phrase."],
@@ -255,7 +258,7 @@ const INFO = {
   I:{name:"Jaune", role:"Influent", tag:"Tend à donner de l'énergie et à créer du lien.",
     meaning:"Style tourné vers la relation et l'enthousiasme. Les personnes proches de cette couleur aiment convaincre, échanger et entraîner les autres avec elles.",
     forces:["Communique et convainc avec aisance","Apporte de l'énergie positive au groupe","Créatif, à l'aise pour improviser"],
-    watch:["Peut se disperser ou changer souvent de sujet","Peut négliger les détails et le suivi","Peut parler beaucoup et laisser moins de place à l'écoute"],
+    watch:["Peut se disperser ou changer souvent de sujet","Peut négliger les détails et le suivi","Peut prendre beaucoup de place à l'oral quand l'échange est stimulant"],
     needs:"Souvent : de la reconnaissance, des contacts et la liberté de s'exprimer.",
     stress:"Sous tension, peut devenir plus brouillon, plus bavard ou plus agité.",
     daily:["Notez vos engagements par écrit avant de quitter une conversation.","Bloquez 20 minutes de travail sans interruption.","Terminez une tâche avant d'en ouvrir une autre."],
@@ -264,7 +267,7 @@ const INFO = {
   S:{name:"Vert", role:"Stable", tag:"Tend à être fiable, calme et à soutenir le groupe.",
     meaning:"Style tourné vers la coopération et la régularité. Les personnes proches de cette couleur apprécient les relations de confiance et un rythme tenable.",
     forces:["Écoute attentive et patience","Constance et fiabilité dans la durée","Contribue à la cohésion de l'équipe"],
-    watch:["Peut éviter les conflits et garder un désaccord pour soi","Peut mettre du temps à s'adapter à un changement","Peut avoir du mal à dire non"],
+    watch:["Peut éviter les conflits et garder un désaccord pour soi","Peut mettre du temps à s'adapter à un changement","Peut hésiter à exprimer un refus pour préserver la relation"],
     needs:"Souvent : de la sécurité, un cadre stable et une reconnaissance sincère.",
     stress:"Sous tension, peut se replier, s'adapter en silence et finir par s'épuiser.",
     daily:["Dites non une fois cette semaine, avec une phrase préparée.","Donnez votre avis en premier lors d'une réunion.","Posez vos questions sur un changement dès qu'il est annoncé."],
@@ -273,7 +276,7 @@ const INFO = {
   C:{name:"Bleu", role:"Consciencieux", tag:"Tend à être précis et à analyser avant d'agir.",
     meaning:"Style tourné vers la qualité et l'exactitude. Les personnes proches de cette couleur aiment comprendre, vérifier et travailler selon des règles claires.",
     forces:["Rigueur et souci du détail","Esprit critique et sens de l'analyse","Travail organisé et soigné"],
-    watch:["Perfectionnisme qui peut ralentir","Peut tarder à décider faute d'informations","Peut paraître froid ou critique"],
+    watch:["Perfectionnisme qui peut ralentir","Peut tarder à décider faute d'informations","Peut donner l'impression de rester distant quand il se concentre sur les faits"],
     needs:"Souvent : des informations fiables, du temps de réflexion et des règles claires.",
     stress:"Sous tension, peut se refermer, trop analyser et se montrer critique.",
     daily:["Fixez un seuil « assez bon » pour les tâches secondaires.","Fixez-vous une date limite de décision, même s'il manque encore des informations.","Ajoutez un mot positif avant chaque remarque."],
@@ -298,40 +301,61 @@ const DEV = {
 const COMBO = {
   DI:"Vous décidez vite et vous savez embarquer les autres : l'action passe chez vous par le charisme autant que par l'autorité.",
   DS:"Vous poussez vers le résultat sans brusquer les gens : vous tenez le cap avec constance, quitte à avancer en deux temps.",
-  DC:"Vous visez haut et vous exigez que ce soit bien fait : l'ambition est chez vous toujours adossée à des faits et à une méthode.",
+  DC:"Vous visez haut et vous exigez que ce soit bien fait : l'ambition s'appuie souvent sur des faits et une méthode.",
   ID:"Vous séduisez et entraînez d'abord, puis vous poussez à conclure : votre énergie relationnelle sert un vrai besoin de résultats.",
-  IS:"Vous êtes un moteur de bonne humeur et de cohésion : on vous confie facilement ses difficultés et vous gardez le groupe soudé.",
+  IS:"Votre profil évoque souvent un moteur de bonne humeur et de cohésion : vous aimez que le groupe reste soudé et à l'aise.",
   IC:"Vous mêlez idées, aisance à l'oral et sens du détail : vous convainquez avec des arguments soignés, avec parfois un tiraillement entre improvisation et exactitude.",
   SD:"Vous êtes calme et fiable, avec une fermeté qui se réveille quand il le faut : vous tenez vos positions sans faire de bruit.",
   SI:"Vous êtes chaleureux et rassurant : les autres se sentent bien avec vous et vous aimez que l'ambiance reste agréable pour avancer.",
-  SC:"Vous travaillez avec constance, précision et discrétion : on vous confie ce qui doit être fait régulièrement et sans erreur.",
+  SC:"Votre profil évoque souvent un travail régulier, précis et discret.",
   CD:"Vous analysez puis vous tranchez : votre rigueur s'accompagne d'une exigence de résultat qui peut paraître sévère.",
-  CI:"Vous aimez comprendre en profondeur et partager ce que vous savez : sérieux sur le fond, plus ouvert que vous n'en avez l'air dans la forme.",
+  CI:"Vous aimez comprendre en profondeur et partager ce que vous savez : sérieux sur le fond, avec le goût de l'échange.",
   CS:"Vous êtes méthodique, patient et fiable : vous préférez bien faire, et en équipe, plutôt que vite et seul."
 };
+const SOLO = {
+  D:"Vos réponses ressortent surtout en rouge : vous allez volontiers droit au but, vous décidez vite et vous aimez relever les défis.",
+  I:"Vos réponses ressortent surtout en jaune : vous créez facilement le contact, vous donnez de l'énergie aux échanges et vous aimez convaincre.",
+  S:"Vos réponses ressortent surtout en vert : vous privilégiez la constance, l'écoute et un climat de confiance autour de vous.",
+  C:"Vos réponses ressortent surtout en bleu : vous aimez comprendre avant d'agir, vérifier les faits et faire les choses avec précision."
+};
+const SOLO_T = {D:"moteur et décideur", I:"communicant et enthousiaste", S:"posé et fiable", C:"précis et méthodique"};
+const CONTRASTE = "Vos réponses sont tranchées mais se compensent : vous avez fortement choisi ET fortement évité les mêmes couleurs selon les questions. Cela arrive souvent quand on répond avec des contextes différents en tête (travail et vie privée, par exemple), et ce n'est pas la même chose qu'un profil équilibré. Refaites le test en pensant à une seule situation précise.";
 const INTENSITE = {
-  flat:"Vos quatre couleurs sont proches (moins de 9 points entre la plus haute et la plus basse). Ce profil se lit comme polyvalent : vous vous adaptez à la situation plutôt que de suivre un seul réflexe. Il peut aussi venir de réponses données selon des contextes différents ; refaire le test en pensant à une seule situation donnera une image plus nette.",
+  flat:"Vos quatre couleurs sont proches (moins de 12 points entre la plus haute et la plus basse). Ce profil plat peut refléter une vraie adaptabilité, mais aussi des réponses données selon des contextes différents ou sans préférence nette. Refaire le test en pensant à une seule situation donnera une image plus nette.",
   mixed:"Votre profil est nuancé : une ou deux couleurs ressortent sans écraser les autres, et vous passez assez facilement d'un style à l'autre selon les circonstances.",
-  marked:"Votre profil est marqué : une couleur guide clairement vos réflexes. C'est une force, à condition d'ajuster votre style face aux personnes qui fonctionnent autrement."
+  marked:"Votre profil est marqué : une couleur guide clairement vos réflexes. Cela peut être un atout dans certaines situations et une limite dans d'autres ; adapter son style aux autres reste utile.",
+  markedMulti:"Votre profil est marqué, avec plusieurs couleurs qui ressortent ensemble et se partagent vos réflexes."
 };
 const ECART = {
-  tie:"Vos deux premières couleurs sont à moins de 3 points : leur ordre n'a pas de signification, lisez-les comme un duo.",
-  close:"La première couleur n'a qu'une légère avance sur la deuxième (3 à 6 points) : les deux comptent.",
-  veryClear:"La première couleur est très nette : elle prend le pas sur toutes les autres.",
+  tie:"Vos deux premières couleurs sont à moins de 4 points : leur ordre n'a pas de signification, lisez-les comme un duo.",
+  close:"L'écart entre vos deux premières couleurs est faible (4 à 9 points) : leur ordre est incertain, les deux comptent.",
+  veryClear:"La première couleur ressort nettement dans vos réponses.",
   third:"La troisième couleur est très proche de la deuxième : leur ordre n'est pas fiable."
 };
-const ANGLE_MORT = {
-  D:"Votre couleur la plus discrète est le rouge. Ce qui vous coûte : trancher seul, vous imposer, dire non fermement ou poser une échéance qui dérange. Le risque : laisser traîner une décision ou laisser les autres choisir à votre place. Entraînement : décidez en dix minutes sur un petit sujet et annoncez-le sans excuse.",
-  I:"Votre couleur la plus discrète est le jaune. Ce qui vous coûte : prendre la parole en public, montrer votre enthousiasme, faire du réseau, vendre vos idées. Le risque : rester dans l'ombre alors que votre travail mérite d'être vu. Entraînement : partagez une idée à voix haute à chaque réunion.",
-  S:"Votre couleur la plus discrète est le vert. Ce qui vous coûte : ralentir, écouter sans proposer de solution, rassurer, tenir le même rythme longtemps. Le risque : brusquer ceux qui ont besoin de temps. Entraînement : reformulez ce que dit l'autre avant de répondre et laissez un silence avant de réagir.",
-  C:"Votre couleur la plus discrète est le bleu. Ce qui vous coûte : vérifier, documenter, suivre un cadre ou accepter des règles qui ralentissent. Le risque : oublis, erreurs de détail, décisions prises sans information. Entraînement : relisez avec une liste de contrôle de cinq points avant d'envoyer."
+const WHEN = {
+  D:"il faut trancher, poser un cadre ou dire non",
+  I:"il faut prendre la parole, faire connaître une idée ou créer du réseau",
+  S:"il faut ralentir, écouter ou rassurer quelqu'un",
+  C:"il faut vérifier, documenter ou tenir un cadre"
 };
-const OPPOSE = "Cette couleur discrète est l'opposée de votre couleur n°1 : c'est le contrepoids qui vous manque le plus.";
+const TRAIN = {
+  D:"décidez en dix minutes sur un petit sujet et annoncez-le sans excuse.",
+  I:"partagez une idée à voix haute à chaque réunion.",
+  S:"reformulez ce que dit l'autre avant de répondre et laissez un silence avant de réagir.",
+  C:"relisez avec une liste de contrôle de cinq points avant d'envoyer."
+};
+const CNAME = {D:"rouge", I:"jaune", S:"vert", C:"bleu"};
+const ANGLE_MORT = {};
+KEYS.forEach(function(k){
+  ANGLE_MORT[k] = "Votre couleur la plus discrète est le "+CNAME[k]+". Ce score est relatif : vos autres couleurs ont simplement été préférées dans ces 24 questions, ce qui ne dit pas que vous ne savez pas l'utiliser. Elle peut vous servir quand "+WHEN[k]+". Pour l'entraîner : "+TRAIN[k];
+});
+const OPPOSE = "Cette couleur est à l'opposé de votre couleur n°1 sur le cercle DISC : elle s'exprime moins naturellement avec elle, sans que ce soit un manque.";
 const TENSION = {
   DS:"Tension possible entre rouge et vert : l'envie d'avancer vite se heurte à votre besoin de stabilité, et vous pouvez alterner entre fermeté et accommodement. Repérez à quel moment vous basculez.",
   IC:"Tension possible entre jaune et bleu : spontanéité contre exactitude, improviser ou tout vérifier. Fixez à l'avance ce qui doit être exact et ce qui peut rester approximatif."
 };
 const MID = "Cette couleur se situe dans la moyenne : vous l'utilisez selon la situation, sans qu'elle vous caractérise particulièrement.";
+const MIDLOW = "Cette couleur est un peu en retrait : vous l'utilisez surtout quand la situation l'appelle.";
 const DAILY_COMBO = {
   DI:["Terminez chaque prise de parole par une question qui laisse la place à l'autre.","Relisez votre objectif du jour avant de vous lancer, pour que l'entrain ne remplace pas le plan."],
   DS:["Annoncez un changement de rythme à l'équipe au moins une journée à l'avance.","Avant de décider seul, demandez son avis à la personne la plus calme du groupe."],
@@ -348,22 +372,36 @@ const DAILY_COMBO = {
 };
 const OPP = {D:"S",S:"D",I:"C",C:"I"};
 function analyse(s){
-  const r=s.rank, p=s.pct, k1=r[0], k2=r[1], kw=r[3];
-  const g1=p[k1]-p[k2], g2=p[k2]-p[r[2]], range=p[k1]-p[kw];
-  return {k1:k1,k2:k2,kw:kw,g1:g1,g2:g2,range:range,balanced:(range<9 && g1<3),
-          angle:(range>=9 && p[kw]<20)};
+  const r=s.rank, p=s.pct, k1=r[0], k2=r[1], k3=r[2], kw=r[3];
+  const g1=p[k1]-p[k2], g2=p[k2]-p[k3], range=p[k1]-p[kw];
+  const solo = s.net[k2] <= 0;
+  let contrasted=false;
+  if(s.most && s.least){
+    const hi=KEYS.filter(function(k){return s.most[k]>=9 && s.least[k]>=9;}).length;
+    contrasted = hi>=2 && range<12;
+  }
+  return {k1:k1,k2:k2,k3:k3,kw:kw,g1:g1,g2:g2,range:range,solo:solo,contrasted:contrasted,
+          trio:(g1<4 && g2<4), balanced:((range<12 && g1<4) || contrasted),
+          angle:(range>=12 && p[kw]<17)};
 }
 function narrative(s){
   const a=analyse(s), p=s.pct, out=[];
-  if(a.balanced) return {lead:"Aucune couleur ne ressort nettement de vos réponses : "+INTENSITE.flat, more:[]};
-  out.push(INTENSITE[a.range<9?"flat":a.range<20?"mixed":"marked"]);
-  if(a.g1<3) out.push(ECART.tie); else if(a.g1<6) out.push(ECART.close); else if(a.g1>=12) out.push(ECART.veryClear);
-  if(a.g2<3 && a.g1>=3) out.push(ECART.third);
-  if(p.D>=27 && p.S>=27) out.push(TENSION.DS);
-  if(p.I>=27 && p.C>=27) out.push(TENSION.IC);
-  return {lead:COMBO[a.k1+a.k2], more:out};
+  if(a.contrasted) return {lead:CONTRASTE, more:[]};
+  if(a.balanced) return {lead:"Aucune couleur ne ressort nettement de vos réponses. "+INTENSITE.flat, more:[]};
+  let lead;
+  if(a.trio) lead="Trois couleurs ressortent presque à égalité ("+INFO[a.k1].name.toLowerCase()+", "+INFO[a.k2].name.toLowerCase()+" et "+INFO[a.k3].name.toLowerCase()+") : lisez-les ensemble plutôt que dans un ordre.";
+  else if(a.solo) lead=SOLO[a.k1];
+  else lead=COMBO[a.k1+a.k2];
+  out.push(a.range<12?INTENSITE.flat : a.range<20?INTENSITE.mixed : ((a.g1<4||a.trio)?INTENSITE.markedMulti:INTENSITE.marked));
+  if(!a.trio){
+    if(a.g1<4) out.push(ECART.tie); else if(a.g1<9) out.push(ECART.close); else if(a.g1>=15) out.push(ECART.veryClear);
+    if(a.g2<4 && a.g1>=4) out.push(ECART.third);
+    if(p.D>=27 && p.S>=27) out.push(TENSION.DS);
+    if(p.I>=27 && p.C>=27) out.push(TENSION.IC);
+  }
+  return {lead:lead, more:out};
 }
-function readTxt(d,p){ return p>=28 ? d.high : p>=22 ? MID : d.low; }
+function readTxt(d,p){ return p>=28 ? d.high : p>=22 ? MID : p>=17 ? MIDLOW : d.low; }
 
 function rng(seed){let s=seed*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280;};}
 /* Ordre d'affichage : par cycle de 4 groupes, un ordre de base mélangé puis décalé d'un cran à chaque groupe.
@@ -462,10 +500,12 @@ const ADAPT = {
   C:{D:"Commencez par la conclusion, les détails viennent ensuite.", I:"Laissez de la place à l'échange avant de sortir les chiffres.", S:"Prenez le temps de la relation et ne critiquez pas devant les autres."}
 };
 const LEVEL_TXT = {
-  "Très présent":"Cette couleur guide vos réflexes : elle s'exprime presque toujours en premier.",
-  "Présent":"Cette couleur fait partie de vos réflexes : vous l'activez facilement.",
+  "Très présent":"Cette couleur ressort fortement dans vos réponses : elle correspond à ce que vous dites faire le plus spontanément.",
+  "Présent":"Cette couleur ressort bien dans vos réponses : vous l'activez facilement.",
   "Modéré":"Cette couleur est disponible sans être votre premier réflexe : vous l'utilisez selon la situation.",
-  "Discret":"Cette couleur demande un effort : vous l'utilisez peu spontanément, mais elle peut se développer."
+  "Plutôt discret":"Cette couleur ressort un peu moins que la moyenne : elle est présente, mais rarement votre premier réflexe.",
+  "Discret":"Cette couleur ressort peu dans vos réponses. Cela ne dit pas que vous ne savez pas l'utiliser : elle passe simplement après vos autres préférences.",
+  "Neutre":"Cette couleur n'a été ni choisie ni évitée dans vos réponses : elle reste neutre, ce qui ne permet pas de la qualifier."
 };
 
 function score(){
@@ -486,7 +526,7 @@ function score(){
   const x=(pct.I+pct.S-pct.D-pct.C)/100, y=(pct.D+pct.I-pct.S-pct.C)/100;
   return {most:most,least:least,net:net,pct:pct,mp:mp,lp:lp,shown:pct,rank:rank,x:x,y:y};
 }
-function level(p){ return p>=35?"Très présent":p>=28?"Présent":p>=22?"Modéré":"Discret"; }
+function level(p){ return p>=35?"Très présent":p>=28?"Présent":p>=22?"Modéré":p>=17?"Plutôt discret":"Discret"; }
 function fmt(n){ return n.toLocaleString("fr-FR",{maximumFractionDigits:2}); }
 function fmt1(n){ return n.toLocaleString("fr-FR",{maximumFractionDigits:1}); }
 function tied(s,i){ return s.pct[s.rank[i]]===s.pct[s.rank[i+1]]; }
@@ -529,9 +569,10 @@ function mapSVG(s){
     `</svg>`;
 }
 function quadName(s){
-  if(Math.hypot(s.x,s.y)<0.12) return "près du centre, profil polyvalent";
+  if(Math.hypot(s.x,s.y)<0.12) return "près du centre de la carte (les couleurs opposées s'y compensent)";
   const k = s.y>=0 ? (s.x>=0?"I":"D") : (s.x>=0?"S":"C");
-  return "zone "+INFO[k].name.toLowerCase()+" ("+(s.x>=0?"côté relation":"côté tâche")+", rythme "+(s.y>=0?"rapide":"posé")+")";
+  const fem = {D:"rouge",I:"jaune",S:"verte",C:"bleue"};
+  return "en zone "+fem[k]+" ("+(s.x>=0?"côté relation":"côté tâche")+", rythme "+(s.y>=0?"rapide":"posé")+")";
 }
 function groupBars(s){
   const mx=Math.max.apply(null,KEYS.map(function(k){return Math.max(s.mp[k],s.lp[k]);}).concat([30]));
@@ -556,7 +597,9 @@ function finish(){
   const pair = PAIRS[pairKey];
   const A = analyse(s), NR = narrative(s);
   const balanced = A.balanced;
-  const anyTie = A.g1<3 || tied(s,0) || tied(s,1) || tied(s,2);
+  const balLabel = A.contrasted ? "Profil contrasté" : "Profil équilibré";
+  const neutral = function(k){ return s.most[k]===0 && s.least[k]===0; };
+  const anyTie = A.g1<4 || tied(s,0) || tied(s,1) || tied(s,2);
   const weakTie = tied(s,2);
 
   const stack = KEYS.map(function(k){
@@ -568,36 +611,36 @@ function finish(){
     return '<div class="bar"><span>'+INFO[k].name+'</span><div class="track"><div class="fill" style="width:'+Math.min(100,s.pct[k]/50*100)+'%;background:var(--'+k+')"></div><i class="mark" style="left:50%"></i></div><span class="v">'+fmt(s.shown[k])+' %</span></div>';
   }).join("");
   const rows = KEYS.map(function(k){
-    return '<tr><td>'+INFO[k].name+' · '+INFO[k].role+'</td><td class="num">'+s.most[k]+'</td><td class="num">'+s.least[k]+'</td><td class="num">'+sgn(s.net[k])+'</td><td>'+level(s.shown[k])+'</td></tr>';
+    return '<tr><td>'+INFO[k].name+' · '+INFO[k].role+'</td><td class="num">'+s.most[k]+'</td><td class="num">'+s.least[k]+'</td><td class="num">'+sgn(s.net[k])+'</td><td>'+(neutral(k)?"Neutre":level(s.shown[k]))+'</td></tr>';
   }).join("");
   const gb = groupBars(s);
 
   const cards = r.map(function(k,idx){
-    const d = INFO[k], lv = level(s.shown[k]);
+    const d = INFO[k], lv = neutral(k) ? "Neutre" : level(s.shown[k]);
     const toMethods = balanced || idx<2;
     const showAngle = (k===weakest && A.angle);
-    const read = '<div class="read"><h4>COMMENT LIRE VOTRE SCORE</h4><p><strong>'+fmt(s.shown[k])+' % · '+lv+'.</strong> '+LEVEL_TXT[lv]+'</p><p>'+readTxt(d,s.shown[k])+'</p></div>';
+    const read = '<div class="read"><h4>COMMENT LIRE VOTRE SCORE</h4><p><strong>'+fmt(s.shown[k])+' % · '+lv+'.</strong> '+LEVEL_TXT[lv]+'</p>'+(neutral(k)?'':'<p>'+readTxt(d,s.shown[k])+'</p>')+'</div>';
     const tail = toMethods
       ? '<div><h4>MÉTHODES POUR VOTRE QUOTIDIEN</h4>'+methodsHTML(d)+'</div>'
-      : showAngle ? '<div><h4>VOTRE ANGLE MORT</h4><p>'+ANGLE_MORT[k]+(OPP[first]===k&&A.g1>=6?' '+OPPOSE:'')+'</p></div>'
+      : showAngle ? '<div><h4>VOTRE COULEUR LA PLUS DISCRÈTE</h4><p>'+ANGLE_MORT[k]+(OPP[first]===k&&A.g1>=9?' '+OPPOSE:'')+'</p></div>'
       : '<div><h4>POUR DÉVELOPPER CETTE COULEUR</h4><p>'+DEV[k]+'</p></div>';
     return '<details class="color-card"'+(idx<2?' open':'')+' style="border-top-color:var(--'+k+')"><summary><div><h3>'+d.name+' · '+d.role+'</h3><div class="note" style="margin:2px 0 0">'+d.tag+'</div></div><span class="badge">'+(idx+1)+'<sup>e</sup> · '+fmt(s.shown[k])+' % · '+lv+'</span></summary>'+
       '<div class="cc-body"><p>'+d.meaning+'</p>'+read+
       '<div class="two"><div><h4>FORCES</h4>'+ul(d.forces)+'</div><div><h4>POINTS DE VIGILANCE</h4>'+ul(d.watch)+'</div></div>'+
-      '<div class="two"><div><h4>BESOINS</h4><p>'+d.needs+'</p></div><div><h4>SOUS PRESSION</h4><p>'+d.stress+'</p></div></div>'+
+      '<div class="two"><div><h4>BESOINS</h4><p>'+d.needs+'</p></div><div><h4>SOUS PRESSION (hypothèse courante)</h4><p>'+d.stress+'</p></div></div>'+
       (idx<2||balanced ? '<div><h4>RÉFLEXES SIMPLES</h4>'+ul(d.daily)+'</div>'+
-      '<div class="two"><div><h4>POUR LUI PARLER</h4><p>'+d.talk+'</p></div><div><h4>EN RELATION CLIENT</h4><p>'+d.client+'</p></div></div>' : '')+
+      '<div class="two"><div><h4>POUR ÉCHANGER AVEC ELLE OU LUI</h4><p>'+d.talk+'</p></div><div><h4>EN RELATION CLIENT</h4><p>'+d.client+'</p></div></div>' : '')+
       tail+'</div></details>';
   }).join("");
 
   const tieNote = balanced
-    ? '<p class="note">Vos quatre couleurs ont exactement le même score : aucune ne ressort. L\'ordre des fiches ci-dessous n\'a donc pas de signification.</p>'
-    : anyTie ? '<p class="note">Certaines couleurs sont à moins de 3 points l\'une de l\'autre. Leur ordre n\'a alors pas de signification réelle (en cas d\'égalité exacte, il est départagé par le nombre de « plus », puis par l\'ordre D, I, S, C).</p>' : '';
+    ? '<p class="note">Vos quatre couleurs sont très proches : aucune ne ressort nettement. L\'ordre des fiches ci-dessous n\'a donc pas de signification.</p>'
+    : anyTie ? '<p class="note">Certaines couleurs sont à moins de 4 points l\'une de l\'autre. Leur ordre n\'a alors pas de signification réelle (en cas d\'égalité exacte, il est départagé par le nombre de « plus », puis par l\'ordre D, I, S, C).</p>' : '';
 
   const m1 = INFO[first].methods, m2 = INFO[second].methods, dc = DAILY_COMBO[first+second];
   const plan = balanced
     ? '<ol><li><strong>Observez vos réflexes.</strong> Un profil équilibré peut refléter une vraie polyvalence, mais aussi des réponses données au hasard ou selon des contextes différents. Refaites le test en pensant à une seule situation précise.</li>'+
-      '<li><strong>Adaptez-vous aux autres.</strong> Repérez la couleur de votre interlocuteur et reprenez le conseil « pour lui parler » de sa fiche.</li></ol>'
+      '<li><strong>Adaptez-vous aux autres.</strong> Quand c\'est utile, reprenez les conseils « pour échanger avec elle ou lui » de la fiche d\'une couleur, et vérifiez en demandant à la personne comment elle préfère que l\'on procède.</li></ol>'
     : '<ol>'+
       '<li><strong>Semaine 1 : '+m1[0].n+'.</strong> Appliquez-la à au moins trois situations réelles et notez ce qui change.</li>'+
       '<li><strong>Semaine 2 : '+m2[0].n+'</strong> (méthode de votre '+INFO[second].name.toLowerCase()+'). Gardez la méthode de la semaine 1 pour les moments où elle compte.</li>'+
@@ -605,16 +648,19 @@ function finish(){
       '<li><strong>Semaine 4 : développez votre '+INFO[weakest].name.toLowerCase()+'</strong> ('+(weakTie?'l\'une des couleurs les plus discrètes':'couleur la plus discrète')+'). '+DEV[weakest]+' Refaites ensuite le test pour comparer, en gardant à l\'esprit qu\'un écart de quelques points n\'est pas significatif.</li></ol>';
 
   const adapt = balanced ? '' :
-    '<section id="g-adapt"><div class="card"><h2 class="sec">Adapter votre style aux autres couleurs</h2><p class="note" style="margin-top:0">Votre couleur la plus présente est le '+INFO[first].name.toLowerCase()+'. Voici comment ajuster votre façon de faire avec chacune des trois autres.</p><div class="tbl"><table><thead><tr><th>Face à une personne</th><th>Ce que vous pouvez faire</th></tr></thead><tbody>'+
+    '<section id="g-adapt"><div class="card"><h2 class="sec">Adapter votre style aux autres couleurs</h2><p class="note" style="margin-top:0">Votre couleur la plus présente est le '+INFO[first].name.toLowerCase()+'. Voici des pistes à tester avec chacune des trois autres couleurs : ce sont des hypothèses, pas des règles. Évitez de deviner la couleur de quelqu\'un ; demandez-lui plutôt comment il ou elle préfère que l\'on procède.</p><div class="tbl"><table><thead><tr><th>Face à une personne</th><th>Ce que vous pouvez faire</th></tr></thead><tbody>'+
     KEYS.filter(function(k){return k!==first;}).map(function(k){return '<tr><td>'+INFO[k].name+' · '+INFO[k].role+'</td><td>'+ADAPT[first][k]+'</td></tr>';}).join("")+
     '</tbody></table></div></div></section>';
 
-  const title = balanced ? 'Profil équilibré'
-    : A.g1<3 ? INFO[first].name+' et '+INFO[second].name.toLowerCase()+' en duo : '+pair[0].toLowerCase()
-    : INFO[first].name+' puis '+INFO[second].name.toLowerCase()+' : '+pair[0].toLowerCase();
+  const T = pair[0].toLowerCase(), N1 = INFO[first].name, N2 = INFO[second].name.toLowerCase();
+  const title = balanced ? balLabel
+    : A.trio ? N1+", "+N2+" et "+INFO[r[2]].name.toLowerCase()+" à égalité"
+    : A.solo ? N1+" : tendance "+SOLO_T[first]
+    : A.g1<4 ? N1+" et "+N2+" en duo : tendance "+T
+    : N1+" puis "+N2+" : tendance "+T;
   const lead = NR.lead;
   const nuance = (NR.more.length ? '<div class="nuance">'+NR.more.map(function(t){return '<p>'+t+'</p>';}).join("")+'</div>' : '')+
-    '<p class="note">Ces pourcentages comparent vos couleurs entre elles, pas à d\'autres personnes. Le test est court : un écart de moins de 3 points n\'est pas significatif. Il décrit des préférences de comportement, qui varient selon le contexte, et sert à réfléchir : ce n\'est ni un diagnostic psychologique ni un outil de recrutement.</p>';
+    "<p class=\"note\">Ces pourcentages se répartissent toujours sur 100 % : monter une couleur en fait baisser une autre, et 25 % veut dire « ni plus ni moins que les autres couleurs ». Ils comparent vos couleurs entre elles, pas à d'autres personnes. Ordre de grandeur de l'incertitude, d'après des simulations : environ ±5 points sur un pourcentage et ±9 sur un écart, donc en dessous de 9 points d'écart, l'ordre n'est pas fiable. Ce résultat décrit une façon de répondre dans un contexte donné, pas une identité : aucune couleur n'est meilleure qu'une autre et une équipe a besoin de toutes. Il sert à réfléchir : ce n'est ni un diagnostic psychologique ni un outil de recrutement.</p>";
   const stackLabel = 'Répartition des couleurs : '+KEYS.map(function(k){return INFO[k].name+' '+fmt(s.shown[k])+' %';}).join(', ');
 
   $("diagnostic").innerHTML =
@@ -632,7 +678,7 @@ function finish(){
     '<section id="g-graph"><h2 class="sec">Vos graphiques</h2>'+
       '<div class="charts two-c">'+
         '<div class="card chart"><h3>Toile d\'araignée</h3><p class="note" style="margin:0 0 6px">Profil global. Trait pointillé : 25 %, la moyenne. Cadre extérieur : 50 %, le maximum possible.</p>'+radarSVG(s)+'</div>'+
-        '<div class="card chart"><h3>Carte de positionnement</h3><p class="note" style="margin:0 0 6px">Votre profil global sur deux axes : tâche ou relation, rythme rapide ou posé.</p>'+mapSVG(s)+'<p class="note" style="margin-top:6px">Votre point se situe en '+quadName(s)+'.</p></div>'+
+        '<div class="card chart"><h3>Carte de positionnement</h3><p class="note" style="margin:0 0 6px">Votre profil global sur deux axes : tâche ou relation, rythme rapide ou posé.</p>'+mapSVG(s)+'<p class="note" style="margin-top:6px">Votre point se situe '+quadName(s)+'.</p></div>'+
       '</div>'+
       '<div class="card chart" style="margin-top:14px"><h3>Ce que vous choisissez et ce que vous évitez</h3><p class="note" style="margin:0 0 8px">Part de vos mots choisis « le plus » (barre pleine) et « le moins » (barre hachurée), couleur par couleur. Trait pointillé : 25 %. Échelle de 0 à '+gb.sc+' %.</p><div class="bars">'+gb.html+'</div></div>'+
     '</section>'+
@@ -651,7 +697,7 @@ function finish(){
       '<div class="note" id="copied" role="status"></div>'+
     '</div></section>';
 
-  lastSummary = "Test personnalité - DISC : "+(balanced ? "profil équilibré" : INFO[first].name+" ("+fmt(s.shown[first])+" %) "+(A.g1<3?"proche de ":"puis ")+INFO[second].name+" ("+fmt(s.shown[second])+" %)")+".\n"+
+  lastSummary = "Test personnalité - DISC : "+(balanced ? balLabel.toLowerCase() : INFO[first].name+" ("+fmt(s.shown[first])+" %) "+(A.g1<4?"proche de ":"puis ")+INFO[second].name+" ("+fmt(s.shown[second])+" %)")+".\n"+
     KEYS.map(function(k){return INFO[k].name+" "+fmt(s.shown[k])+" %";}).join(" · ")+"\n"+
     (balanced ? lead : pair[0]+" : "+lead)+"\n"+
     "Positionnement : "+quadName(s)+"."+
@@ -661,17 +707,17 @@ function finish(){
   $("diagnostic").hidden = false; $("navdiag").hidden = false;
   window.scrollTo(0,0);
   const shareUrl = SITE+"#r="+KEYS.map(function(k){return s.net[k];}).join("_");
-  const shareText = "J'ai passé le test DISC : "+(balanced ? "profil équilibré" : INFO[first].name+" ("+fmt(s.shown[first])+" %) puis "+INFO[second].name.toLowerCase()+" ("+fmt(s.shown[second])+" %)")+". Et toi, quelle est ta couleur ?";
+  const shareText = "J'ai passé le test DISC : "+(balanced ? balLabel.toLowerCase() : INFO[first].name+" ("+fmt(s.shown[first])+" %) puis "+INFO[second].name.toLowerCase()+" ("+fmt(s.shown[second])+" %)")+". Et toi, quelle est ta couleur ?";
   const say = function(t){ $("shared-note").textContent = t; };
   const copyText = function(t,ok){
     try{ navigator.clipboard.writeText(t).then(function(){say(ok);},function(){say("Copie refusée par le navigateur. Sélectionnez l'adresse et copiez-la à la main : "+shareUrl);}); }
     catch(e){ say("Copie refusée par le navigateur. Sélectionnez l'adresse et copiez-la à la main : "+shareUrl); }
   };
-  const profile = balanced ? "Profil équilibré" : INFO[first].name+" puis "+INFO[second].name.toLowerCase();
+  const profile = balanced ? balLabel : INFO[first].name+" puis "+INFO[second].name.toLowerCase();
   if($("optout").checked){
     $("sendstatus").textContent = "Vous avez choisi de ne pas transmettre votre résultat : rien n'a été envoyé.";
   } else {
-    $("sendstatus").textContent = "Votre résultat a été transmis de façon anonyme à l'auteur du site : quatre pourcentages et le titre du profil, rien d'autre. Pour demander la suppression, contactez la personne qui vous a donné le lien.";
+    $("sendstatus").textContent = "Votre résultat a été transmis sans nom ni e-mail à l'auteur du site : quatre pourcentages et le titre du profil, rien d'autre. Pour demander la suppression, contactez la personne qui vous a donné le lien.";
     try{
       const vals = {
         q3_q3_number1: String(Math.round(s.pct.D*100)/100),
@@ -744,9 +790,13 @@ function showShared(net){
   const s = sFromNet(net), r = s.rank, first=r[0], second=r[1];
   const pair = PAIRS[[first,second].sort(function(a,b){return KEYS.indexOf(a)-KEYS.indexOf(b);}).join("")];
   const A = analyse(s), NR = narrative(s), balanced = A.balanced;
-  const title = balanced ? "Profil équilibré"
-    : A.g1<3 ? INFO[first].name+" et "+INFO[second].name.toLowerCase()+" en duo : "+pair[0].toLowerCase()
-    : INFO[first].name+" puis "+INFO[second].name.toLowerCase()+" : "+pair[0].toLowerCase();
+  const balLabel = "Profil équilibré";
+  const T = pair[0].toLowerCase(), N1 = INFO[first].name, N2 = INFO[second].name.toLowerCase();
+  const title = balanced ? balLabel
+    : A.trio ? N1+", "+N2+" et "+INFO[r[2]].name.toLowerCase()+" à égalité"
+    : A.solo ? N1+" : tendance "+SOLO_T[first]
+    : A.g1<4 ? N1+" et "+N2+" en duo : tendance "+T
+    : N1+" puis "+N2+" : tendance "+T;
   const lead = NR.lead + (NR.more.length ? " " + NR.more[0] : "");
   const stack = KEYS.map(function(k){
     const dk = k==="I" ? ' class="dk"' : "";
@@ -762,7 +812,7 @@ function showShared(net){
     '</div></section>'+
     '<section><div class="charts two-c">'+
       '<div class="card chart"><h3>Toile d\'araignée</h3>'+radarSVG(s)+'</div>'+
-      '<div class="card chart"><h3>Carte de positionnement</h3>'+mapSVG(s)+'<p class="note" style="margin-top:6px">Ce profil se situe en '+quadName(s)+'.</p></div>'+
+      '<div class="card chart"><h3>Carte de positionnement</h3>'+mapSVG(s)+'<p class="note" style="margin-top:6px">Ce profil se situe '+quadName(s)+'.</p></div>'+
     '</div></section>';
   $("test").hidden = true; $("intro").hidden = true; $("diagnostic").hidden = false;
   $("taketest").addEventListener("click",function(){
