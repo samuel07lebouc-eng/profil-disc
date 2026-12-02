@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profil DISC</title>
+<title>Test personnalité - DISC</title>
 <meta name="description" content="Test DISC de 24 questions : vos 4 couleurs, 3 graphiques et des méthodes pour votre quotidien.">
-<meta property="og:title" content="Profil DISC">
+<meta property="og:title" content="Test personnalité - DISC">
 <meta property="og:description" content="Quelle est votre couleur DISC ? 24 questions, 10 minutes, résultat immédiat.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="dots" aria-hidden="true"><i style="background:var(--D)"></i><i style="background:var(--I)"></i><i style="background:var(--S)"></i><i style="background:var(--C)"></i></span>Profil DISC</div>
+    <div class="brand"><span class="dots" aria-hidden="true"><i style="background:var(--D)"></i><i style="background:var(--I)"></i><i style="background:var(--S)"></i><i style="background:var(--C)"></i></span>Test personnalité - DISC</div>
     <nav aria-label="Navigation"><a href="#test">Test</a><a href="#diagnostic" id="navdiag" hidden>Diagnostic</a><a href="#methode">Méthode</a></nav>
   </div>
 </header>
@@ -229,7 +229,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;colo
     </ul>
   </section>
 </main>
-<footer><div class="wrap">Profil DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls vos quatre pourcentages et le titre de votre profil sont transmis, de façon anonyme, sauf si vous le refusez avant de commencer.</div></footer>
+<footer><div class="wrap">Test personnalité - DISC · outil pédagogique. Le calcul se fait dans votre navigateur. Seuls vos quatre pourcentages et le titre de votre profil sont transmis, de façon anonyme, sauf si vous le refusez avant de commencer.</div></footer>
 
 <script>
 const N = 24;
@@ -572,7 +572,7 @@ function finish(){
       '<div class="note" id="copied" role="status"></div>'+
     '</div></section>';
 
-  lastSummary = "Profil DISC : "+(balanced ? "profil équilibré" : INFO[first].name+" ("+fmt(s.shown[first])+" %) "+(tied(s,0)?"à égalité avec ":"puis ")+INFO[second].name+" ("+fmt(s.shown[second])+" %)")+".\n"+
+  lastSummary = "Test personnalité - DISC : "+(balanced ? "profil équilibré" : INFO[first].name+" ("+fmt(s.shown[first])+" %) "+(tied(s,0)?"à égalité avec ":"puis ")+INFO[second].name+" ("+fmt(s.shown[second])+" %)")+".\n"+
     KEYS.map(function(k){return INFO[k].name+" "+fmt(s.shown[k])+" %";}).join(" · ")+"\n"+
     (balanced ? lead : pair[0]+" : "+pair[1])+"\n"+
     "Positionnement : "+quadName(s)+"."+
@@ -619,7 +619,7 @@ function finish(){
   $("share").addEventListener("click",function(){
     if(navigator.share){
       try{
-        navigator.share({title:"Profil DISC",text:shareText,url:shareUrl}).catch(function(e){
+        navigator.share({title:"Test personnalité - DISC",text:shareText,url:shareUrl}).catch(function(e){
           if(e && e.name==="AbortError") return;
           copyText(shareText+" "+shareUrl,"Message copié, collez-le dans une conversation.");
         });
@@ -645,7 +645,7 @@ function finish(){
 }
 
 
-const SITE = "https://samuel07lebouc-eng.github.io/profil-disc/";
+const SITE = "https://samuel07lebouc-eng.github.io/test-personnalite-disc/";
 function parseShared(){
   const m = /^#r=(-?\d+)_(-?\d+)_(-?\d+)_(-?\d+)$/.exec(location.hash);
   if(!m) return null;
